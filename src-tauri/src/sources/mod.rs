@@ -17,6 +17,7 @@ pub struct SourceRefs {
     pub items: HashMap<String, ItemLookupRef>,
     pub traits: HashMap<String, String>,
     pub augments: HashMap<String, AugmentLookupRef>,
+    pub planner_codes: HashMap<String, String>,
 }
 
 #[derive(Debug, Clone, Default)]

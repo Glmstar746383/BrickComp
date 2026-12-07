@@ -25,7 +25,7 @@ use crate::vi_translator::{
     AugViEntry, AugmentLookupRef, ChampLookupRef, ItemLookupRef,
 };
 
-const SCHEMA_VERSION: u32 = 12;
+const SCHEMA_VERSION: u32 = 13;
 pub const DEFAULT_INTERVAL_MIN: u64 = 30;
 const SNAPSHOT_FILE: &str = "meta-snapshot.json";
 
@@ -684,6 +684,7 @@ fn build_champions_and_traits(
                 existing.as_ref().map(|e| e.recommend_items.clone()).unwrap_or_default()
             },
             unlock_rule,
+            planner_code: None,
         };
 
         champ_by_key.insert(dedup_key, merged);
@@ -2181,7 +2182,7 @@ impl Aggregator {
             }
         }
 
-        let (unit_top_builds, champions, traits) = enrich_all_data(
+        let (unit_top_builds, mut champions, traits) = enrich_all_data(
             &mut comps,
             &mut augments,
             &mut items,
@@ -2231,9 +2232,118 @@ impl Aggregator {
                 }
             });
 
-        let comps = filter_current_set_comps(comps, &set_name, &champions);
+        let mut comps = filter_current_set_comps(comps, &set_name, &champions);
         for (name, st) in source_statuses.iter_mut() {
             st.count = comps.iter().filter(|c| &c.source == name).count();
+        }
+
+        let empty_codes: HashMap<String, String> = HashMap::new();
+        let planner_codes = extra_refs
+            .get("MetaTFT")
+            .map(|r| &r.planner_codes)
+            .unwrap_or(&empty_codes);
+
+        let resolve_unit_code = |raw_id: &str, raw_name: &str, hint: &str| -> Option<String> {
+            let sid = raw_id.trim();
+            let sname = raw_name.trim();
+            if !sid.is_empty() {
+                if let Some(hex) = planner_codes.get(sid) {
+                    return Some(hex.clone());
+                }
+            }
+            let kid = normalize_lookup_key(sid);
+            let kname = normalize_lookup_key(sname);
+            if kid == "akali" || kname == "akali" {
+                let h = hint.to_ascii_lowercase();
+                if h.contains("true damage") || h.contains("truedamage") {
+                    return Some(
+                        planner_codes
+                            .get("akalitruedamage")
+                            .cloned()
+                            .unwrap_or_else(|| "3ea".to_string()),
+                    );
+                }
+                return Some(
+                    planner_codes
+                        .get("akalikda")
+                        .cloned()
+                        .unwrap_or_else(|| "3ec".to_string()),
+                );
+            }
+            let kid_trim = kid.trim_end_matches("19").trim_end_matches("18").trim_end_matches("17");
+            let kname_trim = kname.trim_end_matches("19").trim_end_matches("18").trim_end_matches("17");
+            planner_codes
+                .get(&kid)
+                .or_else(|| planner_codes.get(kid_trim))
+                .or_else(|| planner_codes.get(&kname))
+                .or_else(|| planner_codes.get(kname_trim))
+                .cloned()
+        };
+
+        for ch in champions.iter_mut() {
+            let hint = ch.traits.join(" ");
+            let rid = if !ch.id.is_empty() { &ch.id } else { &ch.key };
+            if let Some(code) = resolve_unit_code(rid, &ch.name, &hint) {
+                ch.planner_code = Some(code);
+            }
+        }
+
+        static RE_SET_KEY: OnceLock<Regex> = OnceLock::new();
+        let re_set_key = RE_SET_KEY.get_or_init(|| Regex::new(r"(?i)TFTSet\d+(?:_Act\d+)?").unwrap());
+        let team_set_key = re_set_key
+            .find(&set_name)
+            .map(|m| {
+                let s = m.as_str();
+                format!("TFTSet{}", &s[6..])
+            })
+            .unwrap_or_else(|| "TFTSet19".to_string());
+        let team_prefix = if team_set_key == "TFTSet13" || team_set_key == "TFTSet4_Act2" {
+            "01"
+        } else {
+            "02"
+        };
+        let pad_token = if team_prefix == "02" { "000" } else { "00" };
+
+        for comp in comps.iter_mut() {
+            let hint = format!("{} {}", comp.name, comp.traits.join(" "));
+            let mut codes: Vec<String> = Vec::with_capacity(10);
+            let mut seen: HashSet<String> = HashSet::new();
+            if !comp.board.is_empty() {
+                for u in &comp.board {
+                    if let Some(hex) = resolve_unit_code(&u.champion_id, &u.name, &hint) {
+                        if seen.insert(hex.clone()) {
+                            codes.push(hex);
+                            if codes.len() >= 10 {
+                                break;
+                            }
+                        }
+                    }
+                }
+            } else {
+                for uname in &comp.champions {
+                    if let Some(hex) = resolve_unit_code("", uname, &hint) {
+                        if seen.insert(hex.clone()) {
+                            codes.push(hex);
+                            if codes.len() >= 10 {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if !codes.is_empty() {
+                let mut tc = String::with_capacity(2 + 30 + team_set_key.len());
+                tc.push_str(team_prefix);
+                for i in 0..10 {
+                    if let Some(c) = codes.get(i) {
+                        tc.push_str(c);
+                    } else {
+                        tc.push_str(pad_token);
+                    }
+                }
+                tc.push_str(&team_set_key);
+                comp.team_code = Some(tc);
+            }
         }
 
         let snap = MetaSnapshot {

@@ -153,6 +153,8 @@ pub struct UnifiedComp {
     pub meta_cluster_group: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub placement_dist: Option<Vec<f64>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub team_code: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -243,6 +245,8 @@ pub struct ChampionInfo {
     #[serde(default)]
     pub recommend_items: Vec<ItemIconRef>,
     pub unlock_rule: Option<ChampionUnlock>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub planner_code: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]

@@ -356,6 +356,33 @@ async function fetchMetaTft() {
     if (ea.name) augmentRefs[normalizeLookupKey(ea.name)] = ref;
   }
 
+  const plannerCodes = {};
+  const unitsForCode = Array.isArray(lookupVi?.units) && lookupVi.units.length > 0
+    ? lookupVi.units
+    : Array.isArray(lookupEn?.units) ? lookupEn.units : [];
+  for (const u of unitsForCode) {
+    const api = String(u?.apiName || '').trim();
+    const hex = String(u?.code || '').trim().toLowerCase();
+    if (!api || !/^[0-9a-f]{3}$/.test(hex)) continue;
+    if (/(_Accordian|_Banjo|_Drum|_RiftHerald|_Trumpet|_Bongos|_Maracas|_Panflute|_Rainstick|_Steeldrum|_Ukelele|_Ghoul|_Maiden|_Fan|_Idol|TrainingDummy|DA_Golem)/i.test(api)) {
+      continue;
+    }
+    const cleanKey = normalizeLookupKey(cleanMetaName(api));
+    const isAkaliTd = /akali.*truedamage/i.test(api);
+    plannerCodes[api] = hex;
+    plannerCodes[normalizeLookupKey(api)] = hex;
+    if (cleanKey) plannerCodes[cleanKey] = hex;
+    if (u.name) {
+      const nk = normalizeLookupKey(u.name);
+      if (nk && (!isAkaliTd || !plannerCodes[nk])) plannerCodes[nk] = hex;
+    }
+    if (u.en_name) {
+      const ek = normalizeLookupKey(u.en_name);
+      if (ek && (!isAkaliTd || !plannerCodes[ek])) plannerCodes[ek] = hex;
+    }
+  }
+  if (plannerCodes.akalikda) plannerCodes.akali = plannerCodes.akalikda;
+
   return {
     source: 'MetaTFT',
     ok: true,
@@ -367,6 +394,7 @@ async function fetchMetaTft() {
     unitTopBuilds,
     refs: {
       augments: augmentRefs,
+      plannerCodes,
     },
   };
 }

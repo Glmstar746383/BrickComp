@@ -705,6 +705,58 @@ pub async fn fetch_meta_tft(client: &reqwest::Client) -> Result<RawSourceResult,
         }
     }
 
+    static RE_SUMMON: OnceLock<Regex> = OnceLock::new();
+    let re_summon = RE_SUMMON.get_or_init(|| {
+        Regex::new(r"(?i)(_Accordian|_Banjo|_Drum|_RiftHerald|_Trumpet|_Bongos|_Maracas|_Panflute|_Rainstick|_Steeldrum|_Ukelele|_Ghoul|_Maiden|_Fan|_Idol|TrainingDummy|DA_Golem)").unwrap()
+    });
+    let mut planner_codes: HashMap<String, String> = HashMap::new();
+    let unit_arr = lookup_vi
+        .as_ref()
+        .and_then(|v| v.get("units"))
+        .and_then(|v| v.as_array())
+        .filter(|a| !a.is_empty())
+        .or_else(|| {
+            lookup_en
+                .as_ref()
+                .and_then(|v| v.get("units"))
+                .and_then(|v| v.as_array())
+        });
+    if let Some(arr) = unit_arr {
+        for u in arr {
+            let api = u.get("apiName").and_then(|v| v.as_str()).unwrap_or("").trim();
+            let raw_code = u.get("code").and_then(|v| v.as_str()).unwrap_or("").trim().to_ascii_lowercase();
+            if api.is_empty() || raw_code.len() != 3 || !raw_code.chars().all(|c| c.is_ascii_hexdigit()) {
+                continue;
+            }
+            if re_summon.is_match(api) {
+                continue;
+            }
+            let lower_api = api.to_ascii_lowercase();
+            let is_akali_td = lower_api.contains("akali") && lower_api.contains("truedamage");
+            planner_codes.insert(api.to_string(), raw_code.clone());
+            planner_codes.insert(normalize_lookup_key(api), raw_code.clone());
+            let clean_k = normalize_lookup_key(&clean_meta_name(api));
+            if !clean_k.is_empty() {
+                planner_codes.insert(clean_k, raw_code.clone());
+            }
+            if let Some(n) = u.get("name").and_then(|v| v.as_str()) {
+                let nk = normalize_lookup_key(n);
+                if !nk.is_empty() && (!is_akali_td || !planner_codes.contains_key(&nk)) {
+                    planner_codes.insert(nk, raw_code.clone());
+                }
+            }
+            if let Some(en) = u.get("en_name").and_then(|v| v.as_str()) {
+                let ek = normalize_lookup_key(en);
+                if !ek.is_empty() && (!is_akali_td || !planner_codes.contains_key(&ek)) {
+                    planner_codes.insert(ek, raw_code.clone());
+                }
+            }
+        }
+    }
+    if let Some(kda) = planner_codes.get("akalikda").cloned() {
+        planner_codes.insert("akali".to_string(), kda);
+    }
+
     Ok(RawSourceResult {
         source: "MetaTFT".to_string(),
         ok: true,
@@ -716,6 +768,7 @@ pub async fn fetch_meta_tft(client: &reqwest::Client) -> Result<RawSourceResult,
         unit_top_builds,
         refs: Some(SourceRefs {
             augments: augment_refs,
+            planner_codes,
             ..Default::default()
         }),
         catalog: None,

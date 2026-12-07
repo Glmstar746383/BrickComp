@@ -338,6 +338,7 @@ const MainDesktopApp: React.FC = () => {
               comps={meta?.comps || []}
               traits={meta?.traits}
               champions={meta?.champions}
+              setName={meta?.setName}
               loading={syncing && !meta}
               pinnedComp={pinnedComp}
               onPin={handlePin}

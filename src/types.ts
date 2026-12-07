@@ -93,6 +93,7 @@ export interface UnifiedComp {
   clusterId?: string;
   metaClusterGroup?: string;
   placementDist?: number[];
+  teamCode?: string;
 }
 
 export interface CompDetailUnit {
@@ -348,6 +349,7 @@ export interface ChampionInfo {
   skill: ChampionSkill;
   recommendItems: ItemIconRef[];
   unlockRule: { vi: string; en?: string } | null;
+  plannerCode?: string;
 }
 
 export interface TraitLevel {

@@ -954,6 +954,32 @@ pub fn run_cli_verify() -> i32 {
             return 1;
         }
 
+        let re_team_code = regex::Regex::new(r"^02([0-9a-f]{3}){10}TFTSet\d+$").unwrap();
+        let mut valid_team_codes = 0usize;
+        for c in &snap.comps {
+            let ok = c
+                .team_code
+                .as_deref()
+                .map(|s| re_team_code.is_match(s))
+                .unwrap_or(false);
+            if ok {
+                valid_team_codes += 1;
+            } else {
+                eprintln!("FAIL: invalid/missing team_code on {}:{} -> {:?}", c.source, c.name, c.team_code);
+            }
+        }
+        if valid_team_codes < snap.comps.len() {
+            eprintln!("FAIL: only {}/{} comps have valid team_code", valid_team_codes, snap.comps.len());
+            return 1;
+        }
+        println!(
+            "Team Planner codes verified: {}/{} valid (sample: {} -> {:?})",
+            valid_team_codes,
+            snap.comps.len(),
+            snap.comps.first().map(|c| c.name.as_str()).unwrap_or(""),
+            snap.comps.first().and_then(|c| c.team_code.as_deref())
+        );
+
         let m1 = match_augment_name("Ngee Chi Mong", &snap.augments);
         let m2 = match_augment_name("Riu Khüc Dinh", &snap.augments);
         let m3 = match_augment_name("Cuöc Vién Chinh", &snap.augments);

@@ -187,6 +187,15 @@ async function main() {
   assert.strictEqual(badCompTraits.length, 0, `Unrecognized comp.traits missing from snap.traits: ${badCompTraits.slice(0, 8).join(', ')}`);
   console.log(`Traits integrity verified: 0 unrecognized comp.traits across ${snap.comps.length} comps, 0 raw @token@ leaks in augments`);
 
+  const badTeamCodes = [];
+  for (const c of snap.comps) {
+    if (!c.teamCode || !/^02([0-9a-f]{3}){10}TFTSet\d+$/.test(c.teamCode)) {
+      badTeamCodes.push(`${c.source}:${c.name}:${c.teamCode || 'MISSING'}`);
+    }
+  }
+  assert.strictEqual(badTeamCodes.length, 0, `Invalid or missing teamCode: ${badTeamCodes.slice(0, 6).join(', ')}`);
+  console.log(`Team Planner codes verified: ${snap.comps.length}/${snap.comps.length} valid (sample: ${metaSComps[0]?.name} -> ${metaSComps[0]?.teamCode})`);
+
   console.log('2) Verifying local API server endpoints...');
   await startLocalApiServer(47822);
   try {

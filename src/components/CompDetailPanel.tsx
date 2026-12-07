@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Lock, RefreshCw, Search, Shield, Sparkles, Swords, Unlock } from 'lucide-react';
+import { Check, Copy, Lock, RefreshCw, Search, Shield, Sparkles, Swords, Unlock } from 'lucide-react';
 import type {
   BoardUnit,
   ChampionInfo,
@@ -13,6 +13,7 @@ import type { Lang } from '../i18n';
 import { HexBoard } from './HexBoard';
 import { useAltBuildHover } from './AltBuildTooltip';
 import { resolveTraitBadgeData } from './TraitBadges';
+import { encodeTeamPlannerCode } from '../utils/teamCode';
 
 export type CompDetailTab = 'options' | 'unitsItems' | 'traitsStats' | 'proTips' | 'counters';
 type LevelSubTab = 'early' | '7' | '8' | '9' | '10' | 'custom';
@@ -219,6 +220,7 @@ interface CompDetailPanelProps {
   detailLoading: boolean;
   traits?: TraitInfo[];
   champions?: ChampionInfo[];
+  setName?: string;
   lang: Lang;
   playstyleGuideTitle: string;
   coreItemsTitle: string;
@@ -231,6 +233,7 @@ export const CompDetailPanel: React.FC<CompDetailPanelProps> = ({
   detailLoading,
   traits,
   champions,
+  setName,
   lang,
   playstyleGuideTitle,
   coreItemsTitle,
@@ -255,6 +258,16 @@ export const CompDetailPanel: React.FC<CompDetailPanelProps> = ({
 
   // Tab 5 state
   const [counterMode, setCounterMode] = useState<'favorable' | 'unfavorable'>('favorable');
+  const [copiedVariantKey, setCopiedVariantKey] = useState<string>('');
+
+  const handleCopyVariant = (key: string, units: Array<{ id?: string; name?: string }>, hint = '') => {
+    const code = encodeTeamPlannerCode(units, champions, setName, `${c.name} ${hint}`);
+    if (!code) return;
+    navigator.clipboard?.writeText(code).then(() => {
+      setCopiedVariantKey(key);
+      setTimeout(() => setCopiedVariantKey((cur) => (cur === key ? '' : cur)), 1500);
+    });
+  };
 
   const unitStats = compDetails?.unitStats || [];
   const itemStats = compDetails?.itemStats || [];
@@ -603,9 +616,27 @@ export const CompDetailPanel: React.FC<CompDetailPanelProps> = ({
                         />
                       ))}
                     </div>
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--season-stat-win)' }}>{eo.winRate.toFixed(1)}%</div>
-                      <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Tỷ Lệ Thắng Vòng Đấu</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                      <div style={{ textAlign: 'right' }}>
+                        <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--season-stat-win)' }}>{eo.winRate.toFixed(1)}%</div>
+                        <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Tỷ Lệ Thắng Vòng Đấu</div>
+                      </div>
+                      <button
+                        onClick={() => handleCopyVariant(`early-${eo.level}`, eo.units)}
+                        title="Copy mã đội hình TFT (Team Planner)"
+                        style={{
+                          padding: '5px 7px',
+                          borderRadius: 6,
+                          background: copiedVariantKey === `early-${eo.level}` ? 'rgba(34,197,94,0.2)' : 'var(--season-bg-elevated)',
+                          border: '1px solid var(--season-border-card)',
+                          color: copiedVariantKey === `early-${eo.level}` ? '#4ade80' : '#cbd5e1',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        {copiedVariantKey === `early-${eo.level}` ? <Check size={12} /> : <Copy size={12} />}
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -709,9 +740,27 @@ export const CompDetailPanel: React.FC<CompDetailPanelProps> = ({
                             />
                           ))}
                         </div>
-                        <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                          <div style={{ fontSize: 15, fontWeight: 800, color: avgColor(opt.avg) }}>{opt.avg.toFixed(2)}</div>
-                          <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Hạng TB</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                          <div style={{ textAlign: 'right' }}>
+                            <div style={{ fontSize: 15, fontWeight: 800, color: avgColor(opt.avg) }}>{opt.avg.toFixed(2)}</div>
+                            <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Hạng TB</div>
+                          </div>
+                          <button
+                            onClick={() => handleCopyVariant(`custom-${customLevel}-${idx}`, opt.units, (opt.traits || []).join(' '))}
+                            title="Copy mã đội hình TFT (Team Planner)"
+                            style={{
+                              padding: '5px 7px',
+                              borderRadius: 6,
+                              background: copiedVariantKey === `custom-${customLevel}-${idx}` ? 'rgba(34,197,94,0.2)' : 'var(--season-bg-elevated)',
+                              border: '1px solid var(--season-border-card)',
+                              color: copiedVariantKey === `custom-${customLevel}-${idx}` ? '#4ade80' : '#cbd5e1',
+                              cursor: 'pointer',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                            }}
+                          >
+                            {copiedVariantKey === `custom-${customLevel}-${idx}` ? <Check size={12} /> : <Copy size={12} />}
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -757,9 +806,27 @@ export const CompDetailPanel: React.FC<CompDetailPanelProps> = ({
                           />
                         ))}
                       </div>
-                      <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                        <div style={{ fontSize: 14, fontWeight: 800, color: avgColor(opt.avg) }}>{opt.avg.toFixed(2)}</div>
-                        <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Hạng TB ({opt.playRate}%)</div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+                        <div style={{ textAlign: 'right' }}>
+                          <div style={{ fontSize: 14, fontWeight: 800, color: avgColor(opt.avg) }}>{opt.avg.toFixed(2)}</div>
+                          <div style={{ fontSize: 9.5, color: 'var(--season-text-muted)' }}>Hạng TB ({opt.playRate}%)</div>
+                        </div>
+                        <button
+                          onClick={() => handleCopyVariant(`lvl-${levelSubTab}-${idx}`, opt.units, (opt.traits || []).join(' '))}
+                          title="Copy mã đội hình TFT (Team Planner)"
+                          style={{
+                            padding: '5px 7px',
+                            borderRadius: 6,
+                            background: copiedVariantKey === `lvl-${levelSubTab}-${idx}` ? 'rgba(34,197,94,0.2)' : 'var(--season-bg-elevated)',
+                            border: '1px solid var(--season-border-card)',
+                            color: copiedVariantKey === `lvl-${levelSubTab}-${idx}` ? '#4ade80' : '#cbd5e1',
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                          }}
+                        >
+                          {copiedVariantKey === `lvl-${levelSubTab}-${idx}` ? <Check size={12} /> : <Copy size={12} />}
+                        </button>
                       </div>
                     </div>
                   </div>

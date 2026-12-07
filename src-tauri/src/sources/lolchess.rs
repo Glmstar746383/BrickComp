@@ -505,6 +505,7 @@ pub async fn fetch_lolchess(client: &reqwest::Client) -> Result<RawSourceResult,
             items: item_refs,
             traits: trait_refs,
             augments: augment_refs,
+            ..Default::default()
         }),
         catalog: Some(SourceCatalog {
             champions: vi_data.champions,

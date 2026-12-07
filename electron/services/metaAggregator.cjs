@@ -25,7 +25,7 @@ const CACHE_DIR = getCacheDir();
 const SNAPSHOT_FILE = path.join(CACHE_DIR, 'meta-snapshot.json');
 const UNLOCKS_FILE = path.resolve(__dirname, '..', 'data', 'set19-unlocks.json');
 const AUGMENTS_VI_FILE = path.resolve(__dirname, '..', 'data', 'set19-augments-vi.json');
-const SCHEMA_VERSION = 12;
+const SCHEMA_VERSION = 13;
 const DEFAULT_INTERVAL_MIN = 30;
 
 function loadAugmentViMap() {
@@ -1310,6 +1310,63 @@ class MetaAggregator {
       const currentSetComps = filterCurrentSetComps(sanitizedComps, liveSetName, champions);
       for (const name of Object.keys(sourceStatuses)) {
         sourceStatuses[name].count = currentSetComps.filter((c) => c.source === name).length;
+      }
+
+      const plannerCodes = extraRefs?.MetaTFT?.plannerCodes || {};
+      const resolveUnitCode = (rawId, rawName, hintText) => {
+        const sId = String(rawId || '').trim();
+        const sName = String(rawName || '').trim();
+        if (sId && plannerCodes[sId]) return plannerCodes[sId];
+        const kId = normalizeLookupKey(sId);
+        const kName = normalizeLookupKey(sName);
+        if (kId === 'akali' || kName === 'akali') {
+          if (/true\s*damage/i.test(hintText || '')) {
+            return plannerCodes.akalitruedamage || '3ea';
+          }
+          return plannerCodes.akalikda || '3ec';
+        }
+        return (
+          plannerCodes[kId] ||
+          plannerCodes[kId.replace(/(?:19|18|17)$/, '')] ||
+          plannerCodes[kName] ||
+          plannerCodes[kName.replace(/(?:19|18|17)$/, '')] ||
+          ''
+        );
+      };
+
+      for (const ch of champions) {
+        const code = resolveUnitCode(ch.id || ch.key, ch.name, ch.traits?.join(' '));
+        if (code) ch.plannerCode = code;
+      }
+
+      const setKeyMatch = String(liveSetName || '').match(/TFTSet\d+(?:_Act\d+)?/i);
+      const teamSetKey = setKeyMatch ? setKeyMatch[0].replace(/^tftset/i, 'TFTSet') : 'TFTSet19';
+      const teamPrefix = teamSetKey === 'TFTSet13' || teamSetKey === 'TFTSet4_Act2' ? '01' : '02';
+      const padToken = teamPrefix === '02' ? '000' : '00';
+
+      for (const comp of currentSetComps) {
+        const hint = `${comp.name || ''} ${(comp.traits || []).join(' ')}`;
+        const sourceUnits =
+          Array.isArray(comp.board) && comp.board.length > 0
+            ? comp.board.map((u) => ({ id: u.championId, name: u.name }))
+            : (comp.champions || []).map((name) => ({ id: '', name }));
+        const codes = [];
+        const seen = new Set();
+        for (const u of sourceUnits) {
+          const hex = resolveUnitCode(u.id, u.name, hint);
+          if (!hex || seen.has(hex)) continue;
+          seen.add(hex);
+          codes.push(hex);
+          if (codes.length >= 10) break;
+        }
+        if (codes.length > 0) {
+          let teamCode = teamPrefix;
+          for (let i = 0; i < 10; i++) {
+            teamCode += codes[i] || padToken;
+          }
+          teamCode += teamSetKey;
+          comp.teamCode = teamCode;
+        }
       }
 
       const champIcons = {};

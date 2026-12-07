@@ -22,11 +22,13 @@ import { TraitBadges } from '../components/TraitBadges';
 import { useAltBuildHover } from '../components/AltBuildTooltip';
 import { CompDetailPanel } from '../components/CompDetailPanel';
 import { TRANSLATIONS, type Lang } from '../i18n';
+import { encodeTeamPlannerCode } from '../utils/teamCode';
 
 interface CompsViewProps {
   comps: UnifiedComp[];
   traits?: TraitInfo[];
   champions?: ChampionInfo[];
+  setName?: string;
   loading?: boolean;
   pinnedComp: UnifiedComp | null;
   onPin: (comp: UnifiedComp) => void;
@@ -58,6 +60,7 @@ export const CompsView: React.FC<CompsViewProps> = ({
   comps,
   traits,
   champions,
+  setName,
   loading = false,
   pinnedComp,
   onPin,
@@ -154,16 +157,11 @@ export const CompsView: React.FC<CompsViewProps> = ({
 
   const copyTeamCode = (c: UnifiedComp, e: React.MouseEvent) => {
     e.stopPropagation();
-    const text = [
-      `[${c.tier}] ${c.name} (${c.source})`,
-      `Playstyle: ${c.playstyle} ${c.levelPlan ? `(${c.levelPlan})` : ''}`,
-      `Champions: ${c.champions.join(', ')}`,
-      `Items: ${c.itemPriorities.join(', ') || c.items.join(', ')}`,
-      c.guide ? `Guide: ${c.guide}` : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
-    navigator.clipboard.writeText(text).then(() => {
+    const hint = `${c.name} ${(c.traits || []).join(' ')}`;
+    const units = c.board && c.board.length > 0 ? c.board : c.champions;
+    const code = c.teamCode || encodeTeamPlannerCode(units, champions, setName, hint);
+    if (!code) return;
+    navigator.clipboard.writeText(code).then(() => {
       setCopiedId(c.id);
       setTimeout(() => setCopiedId((cur) => (cur === c.id ? '' : cur)), 1800);
     });
@@ -578,7 +576,11 @@ export const CompsView: React.FC<CompsViewProps> = ({
                       <button
                         onClick={(e) => copyTeamCode(c, e)}
                         className={`btn-holo-copy ${isCopied ? 'copied' : ''}`}
-                        title="Copy đội hình & hướng dẫn xoay bài"
+                        title={
+                          c.teamCode
+                            ? `Copy mã đội hình TFT (${c.teamCode}) để dán vào Team Planner`
+                            : 'Copy mã đội hình TFT để dán vào Team Planner'
+                        }
                       >
                         {isCopied ? <Check size={12} /> : <Copy size={12} />}
                         {isCopied ? 'Đã Copy!' : 'Copy Team Code'}
@@ -608,6 +610,7 @@ export const CompsView: React.FC<CompsViewProps> = ({
                     detailLoading={detailLoading}
                     traits={traits}
                     champions={champions}
+                    setName={setName}
                     lang={lang}
                     playstyleGuideTitle={t.playstyleGuide}
                     coreItemsTitle={t.coreItems}

@@ -505,6 +505,7 @@ pub async fn fetch_opgg(client: &reqwest::Client) -> Result<RawSourceResult, Str
             items: item_refs,
             traits: trait_refs,
             augments: HashMap::new(),
+            ..Default::default()
         }),
         catalog: Some(SourceCatalog {
             champions: detailed_champions,
