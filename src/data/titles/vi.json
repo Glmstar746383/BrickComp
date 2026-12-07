@@ -1,0 +1,211 @@
+{
+  "brickTitles": {
+    "rich_corpse": {
+      "id": "rich_corpse",
+      "group": "economy",
+      "tone": "gold",
+      "badge": "Kinh Tế",
+      "name": "Nhà Tư Bản Chết Giàu",
+      "quote": "Chết nhưng trong túi vẫn còn hơn 50 vàng. Để tiền mang xuống suối vàng tiêu à?",
+      "hint": "Còn từ 50 vàng trở lên khi kết thúc trận (Out Top)."
+    },
+    "d_key_addict": {
+      "id": "d_key_addict",
+      "group": "economy",
+      "tone": "danger",
+      "badge": "Kinh Tế",
+      "name": "Con Nghiện Nút D",
+      "quote": "Thà chết khô máu chứ nhất quyết không chịu tích lợi tức.",
+      "hint": "Cấp <= 6 ở Vòng 5+ hoặc giữ 0–3 vàng liên tục ở cuối trận."
+    },
+    "rollercoaster": {
+      "id": "rollercoaster",
+      "group": "economy",
+      "tone": "cyan",
+      "badge": "Nhân Phẩm",
+      "name": "Tàu Lượn Siêu Tốc",
+      "quote": "Đầu trận thở oxy, cuối trận thở vào gáy cả lobby.",
+      "hint": "Chuỗi thua/bết bát rồi bứt tốc lật kèo Top 1–2."
+    },
+    "vip_spectator": {
+      "id": "vip_spectator",
+      "group": "economy",
+      "tone": "danger",
+      "badge": "Nhân Phẩm",
+      "name": "Khách VIP Hàng Chờ",
+      "quote": "Vào trận chỉ để mua vé xem người khác đánh.",
+      "hint": "Top 7–8 ngay từ Vòng 4 trở xuống."
+    },
+    "true_mason": {
+      "id": "true_mason",
+      "group": "mason",
+      "tone": "pink",
+      "badge": "Thợ Xây",
+      "name": "Thợ Hồ Chính Hiệu",
+      "quote": "Xây nhà bằng gạch theo đúng nghĩa đen — tướng phép cầm đồ vật lý hoặc ngược lại.",
+      "hint": "Lắp nhiều trang bị lệch hoàn toàn hệ sát thương/vai trò của chủ lực."
+    },
+    "scrap_warehouse": {
+      "id": "scrap_warehouse",
+      "group": "mason",
+      "tone": "gold",
+      "badge": "Trang Bị",
+      "name": "Kho Phế Liệu Di Động",
+      "quote": "Tính để dành đồ sang mùa sau ghép tiếp hay sao?",
+      "hint": "Còn từ 2 mảnh trang bị lẻ trở lên hoặc đồ rải rác không ghép xong khi kết trận."
+    },
+    "solo_carry": {
+      "id": "solo_carry",
+      "group": "mason",
+      "tone": "purple",
+      "badge": "Gánh Đội",
+      "name": "Độc Cô Cầu Bại",
+      "quote": "8 thằng trên bàn cờ nhưng chỉ có 1 thằng đi làm.",
+      "hint": "1 tướng cầm full 3 trang bị xịn trong khi cả đội gần như ở trần."
+    },
+    "lottery_seller": {
+      "id": "lottery_seller",
+      "group": "mason",
+      "tone": "cyan",
+      "badge": "Reroll",
+      "name": "Bán Vé Số Dạo",
+      "quote": "Đội hình cuối trận mà toàn tướng 1–2 vàng chưa lên được 3 sao.",
+      "hint": "Có >= 4 tướng 1–2 tiền trên bàn cờ cuối trận nhưng không có 3 sao."
+    },
+    "bouncer_assassin": {
+      "id": "bouncer_assassin",
+      "group": "combat",
+      "tone": "danger",
+      "badge": "Giao Tranh",
+      "name": "Sát Thủ Đuổi Khách",
+      "quote": "Tiễn quá nửa phòng về sảnh chờ sớm.",
+      "hint": "Tiễn từ 4 người chơi trở lên rời trận."
+    },
+    "friendly_peacemaker": {
+      "id": "friendly_peacemaker",
+      "group": "combat",
+      "tone": "cyan",
+      "badge": "Giao Tranh",
+      "name": "Người Hòa Giải Thân Thiện",
+      "quote": "Vào top bằng tình thương mến thương, không nỡ kết liễu ai.",
+      "hint": "Đạt Top 4 nhưng số mạng kết liễu người chơi bằng 0."
+    },
+    "trait_encyclopedia": {
+      "id": "trait_encyclopedia",
+      "group": "combat",
+      "tone": "purple",
+      "badge": "Tộc Hệ",
+      "name": "Bách Khoa Toàn Thư Tộc Hệ",
+      "quote": "Mỗi thứ chấm mút một tí, thập cẩm hơn nồi lẩu.",
+      "hint": "Kích từ 6–7 tộc/hệ trở lên toàn mốc thấp, không có mốc cao."
+    },
+    "broken_concert": {
+      "id": "broken_concert",
+      "group": "combat",
+      "tone": "pink",
+      "badge": "Mùa 19",
+      "name": "Nhạc Trưởng Vỡ Show",
+      "quote": "Sân khấu Nhạc Hội Muôn Màu hoành tráng nhưng khán giả bỏ về hết.",
+      "hint": "Đạt Top 7–8 dù kích các tộc/hệ chủ đề Mùa 19 (K/DA, Pentakill, Heartsteel, Jazz...)."
+    }
+  },
+  "metaTags": {
+    "trait_enjoyer": {
+      "id": "trait_enjoyer",
+      "tone": "cyan",
+      "name": "Tín Đồ {trait}",
+      "desc": "Kích hoạt {trait} thường xuyên trong {count} trận gần nhất"
+    },
+    "strong_frontline": {
+      "id": "strong_frontline",
+      "tone": "green",
+      "name": "Dàn Chắn Cứng",
+      "desc": "{percent}% trang bị được dồn cho tướng chống chịu tuyến đầu"
+    },
+    "weak_frontline": {
+      "id": "weak_frontline",
+      "tone": "red",
+      "name": "Tuyến Đầu Giấy",
+      "desc": "Chỉ {percent}% trang bị được lắp cho tướng chống chịu"
+    },
+    "chain_wins": {
+      "id": "chain_wins",
+      "tone": "green",
+      "name": "Chuỗi Thắng Lớn",
+      "desc": "Tỷ lệ giữ chuỗi Top 4 sau một ván Top 4 rất cao ({percent}%)"
+    },
+    "chain_losses": {
+      "id": "chain_losses",
+      "tone": "red",
+      "name": "Sa Lầy Top Dưới",
+      "desc": "Dễ rơi tiếp xuống Top 5–8 sau một ván mất điểm"
+    },
+    "winner": {
+      "id": "winner",
+      "tone": "gold",
+      "name": "Nhà Vô Địch",
+      "desc": "Đạt Top 1 ở {wins} trận trong {total} ván gần nhất"
+    },
+    "hot_streak": {
+      "id": "hot_streak",
+      "tone": "orange",
+      "name": "Đang Vào Phom",
+      "desc": "Lọt Top 4 trong {top4}/5 trận gần nhất"
+    },
+    "cold_streak": {
+      "id": "cold_streak",
+      "tone": "red",
+      "name": "Đang Chạm Đáy",
+      "desc": "Rơi khỏi Top 4 ở {bot4}/5 trận gần nhất"
+    },
+    "prefers_ap": {
+      "id": "prefers_ap",
+      "tone": "sky",
+      "name": "Chuộng Sát Thương Phép",
+      "desc": "{percent}% trang bị công kích thuộc nhóm Phép (AP)"
+    },
+    "prefers_ad": {
+      "id": "prefers_ad",
+      "tone": "orange",
+      "name": "Chuộng Sát Thương Vật Lý",
+      "desc": "{percent}% trang bị công kích thuộc nhóm Vật Lý (AD)"
+    },
+    "flexible": {
+      "id": "flexible",
+      "tone": "cyan",
+      "name": "Xoay Bài Linh Hoạt",
+      "desc": "Thay đổi đội hình đa dạng giữa các trận đấu"
+    },
+    "forcer": {
+      "id": "forcer",
+      "tone": "purple",
+      "name": "Chuyên Đóng Đinh Bài",
+      "desc": "Lặp lại khung tướng nòng cốt qua nhiều trận liên tiếp"
+    },
+    "bad_mmr": {
+      "id": "bad_mmr",
+      "tone": "red",
+      "name": "MMR Đang Thấp",
+      "desc": "Bậc trung bình phòng thấp hơn rank hiện tại {diff} LP"
+    },
+    "good_mmr": {
+      "id": "good_mmr",
+      "tone": "green",
+      "name": "MMR Cực Tốt",
+      "desc": "Gặp phòng có bậc trung bình cao hơn rank hiện tại {diff} LP"
+    },
+    "first_or_last": {
+      "id": "first_or_last",
+      "tone": "purple",
+      "name": "Một Là Vua, Hai Là Đáy",
+      "desc": "Thường xuyên chốt sổ ở Top 1 hoặc Top 7–8 ({count} trận)"
+    }
+  },
+  "brickTiers": [
+    { "min": 0, "max": 20, "label": "Sạch Bóng Như Gương", "verdict": "Tay to chuẩn Cao Thủ — Không có viên gạch nào để chê." },
+    { "min": 21, "max": 45, "label": "Có Tý Xi Măng", "verdict": "Đánh chắc tay, thỉnh thoảng hơi tham kinh tế một nhịp." },
+    { "min": 46, "max": 70, "label": "Thợ Xây Tập Sự", "verdict": "Phong độ thất thường — Cần xem lại lúc roll và ghép đồ." },
+    { "min": 71, "max": 85, "label": "Nhà Thầu Công Trình", "verdict": "Gạch chất đầy xe tải — Cẩn thận kẻo bay màu chuỗi LP." },
+    { "min": 86, "max": 100, "label": "100% Gạch Đặc Chủng", "verdict": "Đề nghị tắt máy đi ngủ trước khi xuống Đáy Xã Hội!" }
+  ]
+}

@@ -1459,6 +1459,18 @@ pub async fn fetch_meta_tft_comp_details(
     }))
 }
 
+fn percent_encode_uri(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for b in s.as_bytes() {
+        if b.is_ascii_alphanumeric() || matches!(*b, b'-' | b'_' | b'.' | b'~') {
+            out.push(*b as char);
+        } else {
+            out.push_str(&format!("%{:02X}", b));
+        }
+    }
+    out
+}
+
 pub async fn lookup_profile_by_riot_id(
     client: &reqwest::Client,
     region: &str,
@@ -1471,7 +1483,13 @@ pub async fn lookup_profile_by_riot_id(
     if name.is_empty() || tag.is_empty() {
         return Err("Missing gameName or tagLine".to_string());
     }
-    let url = format!("{}/public/profile/lookup_by_riotid/{}/{}/{}", API_BASE, reg, name, tag);
+    let url = format!(
+        "{}/public/profile/lookup_by_riotid/{}/{}/{}",
+        API_BASE,
+        percent_encode_uri(&reg),
+        percent_encode_uri(name),
+        percent_encode_uri(tag)
+    );
     let resp = client
         .get(&url)
         .header("User-Agent", "BrickComp/1.0")
@@ -1485,5 +1503,98 @@ pub async fn lookup_profile_by_riot_id(
         let preview: String = text.chars().take(140).collect();
         return Err(format!("MetaTFT profile HTTP {}: {}", status, preview));
     }
-    serde_json::from_str::<Value>(&text).map_err(|e| e.to_string())
+    let mut profile = serde_json::from_str::<Value>(&text).map_err(|e| e.to_string())?;
+    let puuid = profile
+        .pointer("/summoner/puuid")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_string();
+
+    if let Some(matches) = profile.get_mut("matches").and_then(|v| v.as_array_mut()) {
+        let mut urls: Vec<(usize, String, i64, i64)> = Vec::new();
+        for (idx, m) in matches.iter().enumerate().take(15) {
+            if let Some(murl) = m.get("match_data_url").and_then(|v| v.as_str()) {
+                if !murl.is_empty() {
+                    let placement = m.get("placement").and_then(|v| v.as_i64()).unwrap_or(0);
+                    let lvl = m.pointer("/summary/level").and_then(|v| v.as_i64()).unwrap_or(0);
+                    urls.push((idx, murl.to_string(), placement, lvl));
+                }
+            }
+        }
+
+        for chunk in urls.chunks(5) {
+            let mut set = tokio::task::JoinSet::new();
+            for &(idx, ref murl, placement, lvl) in chunk {
+                let c = client.clone();
+                let u = murl.clone();
+                let p_target = puuid.clone();
+                set.spawn(async move {
+                    let Ok(r) = c
+                        .get(&u)
+                        .header("User-Agent", "BrickComp/1.0")
+                        .timeout(Duration::from_secs(4))
+                        .send()
+                        .await
+                    else {
+                        return None;
+                    };
+                    if !r.status().is_success() {
+                        return None;
+                    }
+                    let Ok(md) = r.json::<Value>().await else {
+                        return None;
+                    };
+                    let parts = md
+                        .pointer("/info/participants")
+                        .or_else(|| md.get("participants"))
+                        .and_then(|v| v.as_array())?;
+                    let me = if !p_target.is_empty() {
+                        parts.iter().find(|p| p.get("puuid").and_then(|v| v.as_str()) == Some(p_target.as_str()))
+                    } else {
+                        None
+                    }
+                    .or_else(|| {
+                        parts.iter().find(|p| {
+                            p.get("placement").and_then(|v| v.as_i64()).unwrap_or(0) == placement
+                                && p.get("level").and_then(|v| v.as_i64()).unwrap_or(0) == lvl
+                        })
+                    })?;
+                    Some((
+                        idx,
+                        me.get("gold_left").and_then(|v| v.as_i64()),
+                        me.get("players_eliminated").and_then(|v| v.as_i64()),
+                        me.get("total_damage_to_players").and_then(|v| v.as_i64()),
+                        me.get("augments").and_then(|v| v.as_array()).cloned(),
+                    ))
+                });
+            }
+            while let Some(res) = set.join_next().await {
+                if let Ok(Some((idx, gold, elim, dmg, augs))) = res {
+                    if let Some(summary) = matches.get_mut(idx).and_then(|m| m.get_mut("summary")).and_then(|s| s.as_object_mut()) {
+                        if let Some(g) = gold {
+                            summary.insert("gold_left".to_string(), Value::from(g));
+                        }
+                        if let Some(e) = elim {
+                            summary.insert("players_eliminated".to_string(), Value::from(e));
+                        }
+                        if let Some(d) = dmg {
+                            summary.insert("total_damage_to_players".to_string(), Value::from(d));
+                        }
+                        if let Some(a) = augs {
+                            let cur_empty = summary
+                                .get("augments")
+                                .and_then(|v| v.as_array())
+                                .map(|arr| arr.is_empty())
+                                .unwrap_or(true);
+                            if cur_empty && !a.is_empty() {
+                                summary.insert("augments".to_string(), Value::Array(a));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Ok(profile)
 }

@@ -415,7 +415,55 @@ async function lookupProfileByRiotId(region, gameName, tagLine) {
   if (!res.ok) {
     throw new Error(`MetaTFT profile HTTP ${res.status}: ${text.slice(0, 140)}`);
   }
-  return JSON.parse(text);
+  const profile = JSON.parse(text);
+  const puuid = String(profile?.summoner?.puuid || '');
+  const matches = Array.isArray(profile?.matches) ? profile.matches : [];
+  const targets = matches.slice(0, 15).filter((m) => m && m.match_data_url);
+  const pool = 5;
+  let cursor = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(pool, targets.length) }, async () => {
+      while (cursor < targets.length) {
+        const m = targets[cursor++];
+        try {
+          const mr = await fetch(m.match_data_url, {
+            headers: { 'User-Agent': 'BrickComp/1.0' },
+            signal: AbortSignal.timeout(4000),
+          });
+          if (!mr.ok) continue;
+          const md = await mr.json();
+          const parts = Array.isArray(md?.info?.participants)
+            ? md.info.participants
+            : Array.isArray(md?.participants)
+              ? md.participants
+              : [];
+          const me =
+            (puuid && parts.find((p) => p && p.puuid === puuid)) ||
+            parts.find(
+              (p) =>
+                p &&
+                Number(p.placement) === Number(m.placement) &&
+                Number(p.level) === Number(m.summary?.level)
+            );
+          if (me && m.summary && typeof m.summary === 'object') {
+            if (me.gold_left != null) m.summary.gold_left = Number(me.gold_left);
+            if (me.players_eliminated != null) {
+              m.summary.players_eliminated = Number(me.players_eliminated);
+            }
+            if (me.total_damage_to_players != null) {
+              m.summary.total_damage_to_players = Number(me.total_damage_to_players);
+            }
+            if (Array.isArray(me.augments) && me.augments.length > 0 && (!Array.isArray(m.summary.augments) || m.summary.augments.length === 0)) {
+              m.summary.augments = me.augments;
+            }
+          }
+        } catch {
+          // Ignore individual match detail fetch failure
+        }
+      }
+    })
+  );
+  return profile;
 }
 
 async function fetchMetaTftCompDetails(cluster, clusterGroup = '') {

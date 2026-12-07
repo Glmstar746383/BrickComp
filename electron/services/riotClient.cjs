@@ -86,10 +86,74 @@ function fetchLoopbackLiveClientData() {
   });
 }
 
+function fetchLcuCurrentRiotId(lockPath) {
+  return new Promise((resolve) => {
+    if (!lockPath) {
+      resolve(null);
+      return;
+    }
+    let parts = [];
+    try {
+      const raw = fs.readFileSync(lockPath, 'utf8').trim();
+      parts = raw.split(':');
+    } catch {
+      resolve(null);
+      return;
+    }
+    const port = Number(parts[2] || 0);
+    const password = parts[3] || '';
+    if (!port || !password) {
+      resolve(null);
+      return;
+    }
+    const auth = Buffer.from(`riot:${password}`).toString('base64');
+    const req = https.request(
+      {
+        hostname: '127.0.0.1',
+        port,
+        path: '/lol-summoner/v1/current-summoner',
+        method: 'GET',
+        headers: { Authorization: `Basic ${auth}` },
+        rejectUnauthorized: false,
+        timeout: 1200,
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (c) => {
+          body += c;
+        });
+        res.on('end', () => {
+          if (res.statusCode !== 200) {
+            resolve(null);
+            return;
+          }
+          try {
+            const j = JSON.parse(body);
+            if (j?.gameName && j?.tagLine) {
+              resolve(`${j.gameName}#${j.tagLine}`);
+            } else {
+              resolve(null);
+            }
+          } catch {
+            resolve(null);
+          }
+        });
+      }
+    );
+    req.on('timeout', () => {
+      req.destroy();
+      resolve(null);
+    });
+    req.on('error', () => resolve(null));
+    req.end();
+  });
+}
+
 async function getLiveGameStatus() {
-  const [live, lock] = await Promise.all([
+  const lock = detectLeagueClientLockfile();
+  const [live, clientRiotId] = await Promise.all([
     fetchLoopbackLiveClientData(),
-    Promise.resolve(detectLeagueClientLockfile()),
+    fetchLcuCurrentRiotId(lock.path),
   ]);
   return {
     checkedAt: new Date().toISOString(),
@@ -98,6 +162,7 @@ async function getLiveGameStatus() {
     gameMode: live.gameMode || null,
     gameTime: live.gameTime || 0,
     activePlayerName: live.activePlayerName || null,
+    clientRiotId: clientRiotId || null,
     players: live.players || [],
     mode: 'READ_ONLY_OFFICIAL_LOOPBACK',
   };

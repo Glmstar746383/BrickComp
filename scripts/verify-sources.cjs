@@ -236,6 +236,19 @@ async function main() {
         `  - MetaTFT comp-details verified: unitStats=${detJson.unitStats.length}, itemStats=${detJson.itemStats.length}, builds=${detJson.builds.length}, traitStats=${detJson.traitStats.length}, counters=${(detJson.counters?.favorable?.length || 0) + (detJson.counters?.unfavorable?.length || 0)}`
       );
     }
+
+    const profRes = await fetch(
+      'http://127.0.0.1:47822/api/profile?region=VN2&name=You%20See%20You%20See&tag=1601'
+    );
+    assert.strictEqual(profRes.status, 200, `GET /api/profile returned ${profRes.status}`);
+    const profJson = await profRes.json();
+    const profMatches = profJson.matches || [];
+    assert(profMatches.length > 0, 'Expected Riot profile matches > 0');
+    const enrichedGold = profMatches.filter((m) => m.summary && m.summary.gold_left != null).length;
+    assert(enrichedGold > 0, 'Expected match_data_url enrichment to populate summary.gold_left');
+    console.log(
+      `  - Riot profile lookup verified: ${profJson.summoner?.riot_id} (${profMatches.length} matches, ${enrichedGold} gold_left enriched)`
+    );
   } finally {
     await stopLocalApiServer();
   }

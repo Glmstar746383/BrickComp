@@ -2,7 +2,7 @@ Unicode true
 SetCompressor /SOLID lzma
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.0.1"
+  !define APP_VERSION "1.0.2"
 !endif
 !ifndef SOURCE_DIR
   !define SOURCE_DIR "d:\build ap\BrickComp"

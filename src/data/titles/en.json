@@ -1,0 +1,211 @@
+{
+  "brickTitles": {
+    "rich_corpse": {
+      "id": "rich_corpse",
+      "group": "economy",
+      "tone": "gold",
+      "badge": "Economy",
+      "name": "Rich Corpse",
+      "quote": "Eliminated with 50+ gold in the bank. Saving it for the next game?",
+      "hint": "Finished with 50+ gold_left on elimination."
+    },
+    "d_key_addict": {
+      "id": "d_key_addict",
+      "group": "economy",
+      "tone": "danger",
+      "badge": "Economy",
+      "name": "D-Key Addict",
+      "quote": "Would rather die rolling to 0 than hold a single interest threshold.",
+      "hint": "Level <= 6 at Stage 5+ or dead broke repeatedly."
+    },
+    "rollercoaster": {
+      "id": "rollercoaster",
+      "group": "economy",
+      "tone": "cyan",
+      "badge": "Tempo",
+      "name": "Emotional Rollercoaster",
+      "quote": "On life support early, breathing down the lobby's neck late.",
+      "hint": "Snapped a losing slump directly into a Top 1-2 comeback."
+    },
+    "vip_spectator": {
+      "id": "vip_spectator",
+      "group": "economy",
+      "tone": "danger",
+      "badge": "Tempo",
+      "name": "VIP Lobby Spectator",
+      "quote": "Queued up just to buy a front-row ticket to watch others play.",
+      "hint": "Eliminated Top 7-8 by Stage 4 or earlier."
+    },
+    "true_mason": {
+      "id": "true_mason",
+      "group": "mason",
+      "tone": "pink",
+      "badge": "Mason",
+      "name": "Certified Bricklayer",
+      "quote": "Slammed AD items on a pure mage (or AP on a marksman) — pure masonry.",
+      "hint": "Multiple off-stat items on key carries."
+    },
+    "scrap_warehouse": {
+      "id": "scrap_warehouse",
+      "group": "mason",
+      "tone": "gold",
+      "badge": "Items",
+      "name": "Mobile Scrapyard",
+      "quote": "Saving loose components for next Set or just forgot how to slam?",
+      "hint": "Left 2+ loose components or unfinished items on board."
+    },
+    "solo_carry": {
+      "id": "solo_carry",
+      "group": "mason",
+      "tone": "purple",
+      "badge": "Carry",
+      "name": "One-Man Army",
+      "quote": "Eight units on board, only one of them actually clocked in for work.",
+      "hint": "One unit holds 3 full items while most teammates are naked."
+    },
+    "lottery_seller": {
+      "id": "lottery_seller",
+      "group": "mason",
+      "tone": "cyan",
+      "badge": "Reroll",
+      "name": "Lottery Ticket Vendor",
+      "quote": "Four or five 1-2 cost units late game and not a single 3-star hit.",
+      "hint": "4+ cheap units (1-2g) in late game without hitting 3-star."
+    },
+    "bouncer_assassin": {
+      "id": "bouncer_assassin",
+      "group": "combat",
+      "tone": "danger",
+      "badge": "Combat",
+      "name": "Lobby Bouncer",
+      "quote": "Sent half the lobby straight back to queue.",
+      "hint": "Eliminated 4+ players in a single match."
+    },
+    "friendly_peacemaker": {
+      "id": "friendly_peacemaker",
+      "group": "combat",
+      "tone": "cyan",
+      "badge": "Combat",
+      "name": "Friendly Peacemaker",
+      "quote": "Climbed into Top 4 purely through pacifism and good vibes.",
+      "hint": "Placed Top 4 with 0 players eliminated."
+    },
+    "trait_encyclopedia": {
+      "id": "trait_encyclopedia",
+      "group": "combat",
+      "tone": "purple",
+      "badge": "Traits",
+      "name": "Trait Encyclopedia",
+      "quote": "Splash of everything, synergy of nothing — hotpot supreme.",
+      "hint": "6-7+ traits active at tier 1 with no vertical breakpoint."
+    },
+    "broken_concert": {
+      "id": "broken_concert",
+      "group": "combat",
+      "tone": "pink",
+      "badge": "Set 19",
+      "name": "Ruined Concert Maestro",
+      "quote": "Booked a Prismatic Tour stage, and the entire audience walked out.",
+      "hint": "Bot 7-8 while fielding Set 19 headliner/band traits."
+    }
+  },
+  "metaTags": {
+    "trait_enjoyer": {
+      "id": "trait_enjoyer",
+      "tone": "cyan",
+      "name": "{trait} Enjoyer",
+      "desc": "Frequently activates {trait} across {count} recent games"
+    },
+    "strong_frontline": {
+      "id": "strong_frontline",
+      "tone": "green",
+      "name": "Strong Frontline",
+      "desc": "{percent}% of items built on frontline tanks"
+    },
+    "weak_frontline": {
+      "id": "weak_frontline",
+      "tone": "red",
+      "name": "Weak Frontline",
+      "desc": "Only {percent}% of items built on frontline tanks"
+    },
+    "chain_wins": {
+      "id": "chain_wins",
+      "tone": "green",
+      "name": "Chain Wins",
+      "desc": "{percent}% chance to Top 4 again right after a Top 4"
+    },
+    "chain_losses": {
+      "id": "chain_losses",
+      "tone": "red",
+      "name": "Chain Losses",
+      "desc": "Frequently follows a bot 4 with another bot 4"
+    },
+    "winner": {
+      "id": "winner",
+      "tone": "gold",
+      "name": "Winner",
+      "desc": "Placed 1st in {wins} of the last {total} games"
+    },
+    "hot_streak": {
+      "id": "hot_streak",
+      "tone": "orange",
+      "name": "Hot Streak",
+      "desc": "Placed Top 4 in {top4} of the last 5 games"
+    },
+    "cold_streak": {
+      "id": "cold_streak",
+      "tone": "red",
+      "name": "Cold Streak",
+      "desc": "Placed Bottom 4 in {bot4} of the last 5 games"
+    },
+    "prefers_ap": {
+      "id": "prefers_ap",
+      "tone": "sky",
+      "name": "Prefers AP",
+      "desc": "{percent}% of offensive items built on AP carries"
+    },
+    "prefers_ad": {
+      "id": "prefers_ad",
+      "tone": "orange",
+      "name": "Prefers AD",
+      "desc": "{percent}% of offensive items built on AD carries"
+    },
+    "flexible": {
+      "id": "flexible",
+      "tone": "cyan",
+      "name": "Flexible",
+      "desc": "Plays varied comps across consecutive games"
+    },
+    "forcer": {
+      "id": "forcer",
+      "tone": "purple",
+      "name": "Forcer",
+      "desc": "Frequently forces overlapping core carries across games"
+    },
+    "bad_mmr": {
+      "id": "bad_mmr",
+      "tone": "red",
+      "name": "Bad MMR",
+      "desc": "Average lobby rank is {diff} LP below current rank"
+    },
+    "good_mmr": {
+      "id": "good_mmr",
+      "tone": "green",
+      "name": "Good MMR",
+      "desc": "Average lobby rank is {diff} LP above current rank"
+    },
+    "first_or_last": {
+      "id": "first_or_last",
+      "tone": "purple",
+      "name": "1st or 8th",
+      "desc": "Finished 1st or 7th-8th in {count} recent games"
+    }
+  },
+  "brickTiers": [
+    { "min": 0, "max": 20, "label": "Diamond Clean", "verdict": "Challenger discipline — barely a scratch of brick anywhere." },
+    { "min": 21, "max": 45, "label": "Light Mortar", "verdict": "Solid fundamentals with an occasional greedy hold." },
+    { "min": 46, "max": 70, "label": "Apprentice Mason", "verdict": "Coin-flip boards — tighten roll timing and item slams." },
+    { "min": 71, "max": 85, "label": "Site Foreman", "verdict": "Truckload of bricks spotted — LP bleeding risk ahead." },
+    { "min": 86, "max": 100, "label": "100% Pure Brick", "verdict": "Log off and get some sleep before hitting rock bottom!" }
+  ]
+}

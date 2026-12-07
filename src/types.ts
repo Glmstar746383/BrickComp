@@ -407,6 +407,7 @@ export interface LiveGameState {
   gameMode: string | null;
   gameTime: number;
   activePlayerName: string | null;
+  clientRiotId?: string | null;
   players: Array<{
     summonerName: string;
     team: string;
@@ -414,6 +415,174 @@ export interface LiveGameState {
     level: number;
   }>;
   mode: string;
+}
+
+export interface SavedRiotAccount {
+  region: string;
+  gameName: string;
+  tagLine: string;
+}
+
+export interface MetaTftMatchUnit {
+  character_id: string;
+  tier: number;
+  itemNames: string[];
+}
+
+export interface MetaTftMatchSummary {
+  level?: number;
+  little_legend?: string;
+  time_eliminated?: number;
+  last_round?: number;
+  total_damage_to_players?: number;
+  players_eliminated?: number;
+  gold_left?: number;
+  units?: MetaTftMatchUnit[];
+  augments?: string[];
+  traits?: string[];
+  player_rating?: string;
+  player_rating_numeric?: number;
+}
+
+export interface MetaTftProfileMatch {
+  placement: number;
+  riot_match_id: string;
+  match_timestamp: number;
+  queue_id: number;
+  rating_queue_id?: number;
+  tft_set?: string;
+  avg_rating?: string;
+  avg_rating_numeric?: number;
+  patch?: string;
+  game_duration?: number;
+  match_data_url?: string;
+  summary: MetaTftMatchSummary;
+}
+
+export interface MetaTftProfileData {
+  summoner: {
+    id?: number;
+    puuid?: string;
+    summoner_region?: string;
+    profile_icon_id?: number;
+    summoner_level?: number;
+    riot_id?: string;
+    last_refreshed?: number;
+    last_name_fetch?: string;
+  };
+  ranked?: {
+    num_games?: number;
+    rating_text?: string;
+    rating_numeric?: number;
+    peak_rating?: string;
+    peak_rating_numeric?: number;
+    timestamp?: string;
+  };
+  rating_history?: Record<string, Record<string, {
+    num_games?: number;
+    rating_text?: string;
+    rating_numeric?: number;
+    peak_rating?: string;
+    peak_rating_numeric?: number;
+    timestamp?: string;
+  }>>;
+  ranked_season_stats?: Record<string, { total?: number; placements?: number[] }>;
+  matches?: MetaTftProfileMatch[];
+}
+
+export interface EarnedBrickTitle {
+  id: string;
+  group: 'economy' | 'mason' | 'combat';
+  tone: 'gold' | 'danger' | 'cyan' | 'pink' | 'purple';
+  badge: string;
+  name: string;
+  quote: string;
+  hint: string;
+  count: number;
+}
+
+export interface EarnedMetaTag {
+  id: string;
+  tone: string;
+  name: string;
+  desc: string;
+}
+
+export interface AnalyzedMatchUnit {
+  id: string;
+  name: string;
+  cost: number;
+  star: number;
+  imageUrl?: string;
+  unlockable?: boolean;
+  items: Array<{ id: string; name: string; imageUrl?: string }>;
+}
+
+export interface AnalyzedMatchTrait {
+  name: string;
+  count: number;
+  imageUrl?: string;
+  style: string;
+}
+
+export interface AnalyzedMatch {
+  id: string;
+  placement: number;
+  queueId: number;
+  queueLabel: string;
+  timestamp: number;
+  relativeTime: string;
+  durationSec: number;
+  durationLabel: string;
+  stageLabel: string;
+  lastRound: number;
+  level: number;
+  goldLeft: number | null;
+  playersEliminated: number;
+  totalDamageToPlayers: number;
+  playerRating: string;
+  playerRatingNumeric: number | null;
+  lpDelta: number | null;
+  units: AnalyzedMatchUnit[];
+  traits: AnalyzedMatchTrait[];
+  matchTitles: EarnedBrickTitle[];
+  brickScore: number;
+}
+
+export interface LpHistoryPoint {
+  label: string;
+  ratingNumeric: number;
+  ratingText: string;
+  timestamp: number;
+}
+
+export interface PlayerAnalyticsSummary {
+  riotId: string;
+  region: string;
+  profileIconId: number;
+  rankText: string;
+  ratingNumeric: number;
+  peakRankText: string;
+  totalGames: number;
+  avgPlace: number;
+  top4Count: number;
+  top4Rate: number;
+  wins: number;
+  winRate: number;
+  placementHist: number[];
+  last20Placements: number[];
+  last10Placements: number[];
+  lpHistory: LpHistoryPoint[];
+  playstyle: {
+    flexVsForcer: number;
+    tankVsDamage: number;
+    adVsAp: number;
+  };
+  brickScore: number;
+  brickTier: { label: string; verdict: string };
+  brickTitles: EarnedBrickTitle[];
+  metaTags: EarnedMetaTag[];
+  matches: AnalyzedMatch[];
 }
 
 export interface JournalEntry {

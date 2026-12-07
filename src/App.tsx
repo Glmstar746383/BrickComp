@@ -12,11 +12,16 @@ import {
   RefreshCw,
   Layers,
   Download,
+  LogIn,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { api } from './api';
 import { TRANSLATIONS, type Lang } from './i18n';
-import type { MetaSnapshot, UnifiedComp, UpdateCheckResult } from './types';
+import type { MetaSnapshot, MetaTftProfileData, SavedRiotAccount, UnifiedComp, UpdateCheckResult } from './types';
 import { getAutoUpdateEnabled, setAutoUpdateEnabled } from './utils/updaterPrefs';
+import { getSavedRiotAccount, saveRiotAccount } from './utils/riotAccount';
+import { analyzePlayerProfile } from './utils/playerAnalytics';
 import { AltBuildProvider } from './components/AltBuildTooltip';
 import { OverlayApp } from './components/OverlayApp';
 import { AugmentOverlayApp } from './components/AugmentOverlayApp';
@@ -71,6 +76,11 @@ const MainDesktopApp: React.FC = () => {
   const [autoUpdateError, setAutoUpdateError] = useState('');
   const dismissedVersionRef = useRef<string>('');
   const autoUpdatingRef = useRef(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [riotAccount, setRiotAccount] = useState<SavedRiotAccount | null>(() => getSavedRiotAccount());
+  const [riotProfile, setRiotProfile] = useState<MetaTftProfileData | null>(null);
+  const [loadingProfile, setLoadingProfile] = useState(false);
+  const [profileErr, setProfileErr] = useState('');
 
   const t = TRANSLATIONS[lang];
 
@@ -101,6 +111,55 @@ const MainDesktopApp: React.FC = () => {
       unsubPin();
     };
   }, []);
+
+  const fetchAccountProfile = async (acc: SavedRiotAccount) => {
+    setLoadingProfile(true);
+    setProfileErr('');
+    try {
+      const data = (await api.lookupProfile(acc.region, acc.gameName, acc.tagLine)) as MetaTftProfileData;
+      setRiotProfile(data);
+    } catch (err) {
+      setProfileErr(err instanceof Error ? err.message : 'Không tải được hồ sơ Riot');
+    } finally {
+      setLoadingProfile(false);
+    }
+  };
+
+  useEffect(() => {
+    if (riotAccount) {
+      void fetchAccountProfile(riotAccount);
+    }
+  }, []);
+
+  const handleLoginRiotAccount = async (acc: SavedRiotAccount) => {
+    setRiotAccount(acc);
+    saveRiotAccount(acc);
+    await fetchAccountProfile(acc);
+  };
+
+  const handleRefreshRiotProfile = async () => {
+    if (!riotAccount) return;
+    await fetchAccountProfile(riotAccount);
+  };
+
+  const handleLogoutRiotAccount = () => {
+    setRiotAccount(null);
+    setRiotProfile(null);
+    setProfileErr('');
+    saveRiotAccount(null);
+  };
+
+  const headerSummary = React.useMemo(() => {
+    if (!riotProfile) return null;
+    return analyzePlayerProfile(riotProfile, {
+      region: riotAccount?.region || 'VN2',
+      queueFilter: 'all',
+      lang,
+      champions: meta?.champions,
+      traits: meta?.traits,
+      itemsCatalog: meta?.catalog?.items,
+    });
+  }, [riotProfile, riotAccount?.region, lang, meta?.champions, meta?.traits, meta?.catalog?.items]);
 
   const handleChangeAutoUpdate = (enabled: boolean) => {
     setAutoUpdate(enabled);
@@ -209,195 +268,350 @@ const MainDesktopApp: React.FC = () => {
       data-season={seasonId}
       style={{
         display: 'flex',
-        flexDirection: 'column',
+        flexDirection: 'row',
         height: '100vh',
+        overflow: 'hidden',
         backgroundColor: 'var(--season-bg-canvas)',
         backgroundImage: 'var(--season-bg-canvas-glow)',
         color: 'var(--season-text-primary)',
       }}
     >
-      {/* Top Bar */}
-      <header
+      {/* Left Sidebar Navigation */}
+      <aside
         style={{
+          width: sidebarCollapsed ? 64 : 204,
+          flexShrink: 0,
           display: 'flex',
-          alignItems: 'center',
+          flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '10px 16px',
-          background: 'var(--season-bg-header)',
-          borderBottom: '1px solid var(--season-border-subtle)',
-          gap: 12,
-          flexWrap: 'wrap',
+          background: '#110E1C',
+          borderRight: '1px solid var(--season-border-subtle)',
+          transition: 'width 0.16s ease',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+          {/* Brand Logo */}
           <div
             style={{
-              width: 30,
-              height: 30,
-              borderRadius: 8,
-              background: 'var(--season-prism-gradient)',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'center',
-              color: '#0d0b14',
-              fontWeight: 900,
-              fontSize: 13,
-              boxShadow: '0 0 12px rgba(255, 42, 133, 0.35)',
+              justifyContent: sidebarCollapsed ? 'center' : 'space-between',
+              padding: '12px 12px 10px',
+              borderBottom: '1px solid var(--season-border-subtle)',
+              gap: 8,
             }}
           >
-            BC
-          </div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-              <span style={{ fontSize: 15, fontWeight: 800, color: 'var(--season-text-primary)', letterSpacing: 0.3 }}>{t.appTitle}</span>
-              <span
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+              <div
                 style={{
-                  fontSize: 10,
-                  fontWeight: 800,
-                  letterSpacing: 0.4,
-                  textTransform: 'uppercase',
-                  padding: '1px 7px',
-                  borderRadius: 99,
-                  background: 'linear-gradient(135deg, rgba(255,42,133,0.18), rgba(0,245,212,0.16))',
-                  border: '1px solid rgba(255, 214, 10, 0.42)',
-                  color: 'var(--season-prism-gold)',
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  background: 'var(--season-prism-gradient)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#0d0b14',
+                  fontWeight: 900,
+                  fontSize: 13,
+                  flexShrink: 0,
+                  boxShadow: '0 0 12px rgba(255, 42, 133, 0.35)',
                 }}
               >
-                Prismatic Tour
-              </span>
+                BC
+              </div>
+              {!sidebarCollapsed && (
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <span style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--season-text-primary)' }}>
+                      {t.appTitle}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: 10, color: 'var(--season-prism-gold)', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    {meta ? `${meta.setName} • ${meta.comps.length} comps` : 'Prismatic Tour'}
+                  </div>
+                </div>
+              )}
             </div>
-            <div style={{ fontSize: 11, color: 'var(--season-text-muted)' }}>
-              {meta ? `${meta.setName} • ${meta.comps.length} comps` : 'Loading live sources...'}
-            </div>
+            {!sidebarCollapsed && (
+              <button
+                onClick={() => setSidebarCollapsed(true)}
+                title="Thu gọn thanh công cụ"
+                style={{ background: 'transparent', border: 'none', color: '#64748b', cursor: 'pointer', padding: 2, display: 'flex' }}
+              >
+                <ChevronLeft size={16} />
+              </button>
+            )}
           </div>
 
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-              padding: '3px 9px',
-              borderRadius: 99,
-              background: 'rgba(0, 245, 212, 0.12)',
-              border: '1px solid rgba(0, 245, 212, 0.4)',
-              color: 'var(--season-prism-cyan)',
-              fontSize: 11,
-              fontWeight: 700,
-              marginLeft: 6,
-            }}
-          >
-            <ShieldCheck size={13} /> {t.riotSafeBadge}
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          {updateInfo?.hasUpdate && (
+          {sidebarCollapsed && (
             <button
-              onClick={() => setTab('settings')}
-              title={`Có bản mới v${updateInfo.latestVersion} — Bấm để tải và cài đè`}
+              onClick={() => setSidebarCollapsed(false)}
+              title="Mở rộng thanh công cụ"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '6px 10px',
-                borderRadius: 7,
-                border: '1px solid rgba(255, 42, 133, 0.55)',
-                background: 'linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(255, 214, 10, 0.16))',
-                color: '#fdf2f8',
-                fontSize: 11.5,
-                fontWeight: 800,
+                margin: '8px auto 0',
+                background: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.1)',
+                borderRadius: 6,
+                color: '#cbd5e1',
                 cursor: 'pointer',
+                padding: 4,
+                display: 'flex',
               }}
             >
-              <Download size={13} /> v{updateInfo.latestVersion}
+              <ChevronRight size={15} />
             </button>
           )}
-          {meta?.syncedAt && (
-            <span style={{ fontSize: 11, color: 'var(--season-text-muted)' }}>
-              {t.lastSync}: {new Date(meta.syncedAt).toLocaleTimeString()}
-            </span>
-          )}
-          <button
-            onClick={handleSync}
-            disabled={syncing}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '6px 12px',
-              borderRadius: 7,
-              border: '1px solid rgba(255, 214, 10, 0.45)',
-              background: 'rgba(255, 214, 10, 0.14)',
-              color: 'var(--season-text-primary)',
-              fontSize: 12,
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            <RefreshCw size={13} /> {syncing ? t.syncing : t.syncNow}
-          </button>
 
-          <button
-            onClick={() => api.toggleOverlay()}
+          {/* Vertical Nav Items */}
+          <nav
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '6px 12px',
-              borderRadius: 7,
-              border: '1px solid rgba(0, 245, 212, 0.48)',
-              background: 'rgba(0, 245, 212, 0.12)',
-              color: 'var(--season-prism-cyan)',
-              fontSize: 12,
-              fontWeight: 700,
-              cursor: 'pointer',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 3,
+              padding: '10px 8px',
+              overflowY: 'auto',
+              flex: 1,
             }}
           >
-            <Layers size={13} /> {t.toggleOverlay}
-          </button>
+            {navItems.map((item) => {
+              const active = tab === item.key;
+              return (
+                <button
+                  key={item.key}
+                  onClick={() => setTab(item.key)}
+                  title={item.label}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: sidebarCollapsed ? 'center' : 'flex-start',
+                    gap: 10,
+                    padding: sidebarCollapsed ? '9px 0' : '9px 11px',
+                    borderRadius: 8,
+                    border: 'none',
+                    borderLeft: active && !sidebarCollapsed ? '3px solid var(--season-prism-pink)' : '3px solid transparent',
+                    background: active
+                      ? 'linear-gradient(90deg, rgba(255, 42, 133, 0.2), rgba(0, 245, 212, 0.08))'
+                      : 'transparent',
+                    color: active ? '#ffffff' : '#94a3b8',
+                    fontSize: 12.5,
+                    fontWeight: active ? 700 : 600,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    textAlign: 'left',
+                  }}
+                >
+                  <span style={{ color: active ? 'var(--season-prism-gold)' : 'inherit', display: 'flex', flexShrink: 0 }}>
+                    {item.icon}
+                  </span>
+                  {!sidebarCollapsed && <span>{item.label}</span>}
+                </button>
+              );
+            })}
+          </nav>
         </div>
-      </header>
 
-      {/* Navigation Tabs */}
-      <nav
-        style={{
-          display: 'flex',
-          gap: 4,
-          padding: '8px 16px',
-          background: 'var(--season-bg-nav)',
-          borderBottom: '1px solid var(--season-border-subtle)',
-          overflowX: 'auto',
-        }}
-      >
-        {navItems.map((item) => {
-          const active = tab === item.key;
-          return (
+        {/* Sidebar Footer */}
+        <div
+          style={{
+            padding: sidebarCollapsed ? '10px 6px' : '10px 12px',
+            borderTop: '1px solid var(--season-border-subtle)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 6,
+          }}
+        >
+          <span
+            title={t.riotSafeBadge}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 5,
+              padding: sidebarCollapsed ? '5px' : '4px 8px',
+              borderRadius: 8,
+              background: 'rgba(0, 245, 212, 0.1)',
+              border: '1px solid rgba(0, 245, 212, 0.35)',
+              color: 'var(--season-prism-cyan)',
+              fontSize: 10.5,
+              fontWeight: 700,
+            }}
+          >
+            <ShieldCheck size={13} />
+            {!sidebarCollapsed && <span>{t.riotSafeBadge}</span>}
+          </span>
+          {!sidebarCollapsed && (
+            <div style={{ fontSize: 10, color: '#64748b', textAlign: 'center' }}>
+              BrickComp v1.0.2 • Prismatic Tour
+            </div>
+          )}
+        </div>
+      </aside>
+
+      {/* Right Main Area */}
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, height: '100vh' }}>
+        {/* Compact Top Bar with Mini Riot Account Status */}
+        <header
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '8px 16px',
+            background: 'var(--season-bg-header)',
+            borderBottom: '1px solid var(--season-border-subtle)',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          {/* Left: Mini Riot Profile Widget (like MetaTFT top bar) */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            {headerSummary ? (
+              <div
+                onClick={() => setTab('live')}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                  padding: '4px 10px',
+                  borderRadius: 8,
+                  background: '#141122',
+                  border: '1px solid rgba(255, 214, 10, 0.28)',
+                  cursor: 'pointer',
+                }}
+                title={lang === 'vi' ? 'Bấm để xem Hồ Sơ Riot & Danh Hiệu BrickComp' : 'Click to open Riot Profile & Titles'}
+              >
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontSize: 12.5, fontWeight: 800, color: '#FFD60A' }}>{headerSummary.riotId}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#cbd5e1' }}>{headerSummary.rankText}</span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void handleRefreshRiotProfile();
+                      }}
+                      title="Làm mới hồ sơ"
+                      style={{ background: 'transparent', border: 'none', color: '#FFD60A', cursor: 'pointer', padding: 1, display: 'flex' }}
+                    >
+                      <RefreshCw size={11} />
+                    </button>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 3, marginTop: 3 }}>
+                    <span style={{ fontSize: 10, color: '#94a3b8', marginRight: 4 }}>Gần đây:</span>
+                    {headerSummary.last10Placements.map((p, idx) => (
+                      <span
+                        key={idx}
+                        style={{
+                          width: 17,
+                          height: 17,
+                          borderRadius: 3,
+                          fontSize: 10,
+                          fontWeight: 800,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: p === 1 ? 'rgba(255,214,10,0.28)' : p <= 3 ? 'rgba(180,120,60,0.3)' : p === 4 ? 'rgba(148,163,184,0.24)' : 'rgba(30,41,59,0.8)',
+                          color: p === 1 ? '#FFD60A' : p <= 3 ? '#fbbf24' : '#e2e8f0',
+                        }}
+                      >
+                        {p}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div style={{ borderLeft: '1px solid rgba(255,255,255,0.1)', paddingLeft: 10, textAlign: 'center' }}>
+                  <div style={{ fontSize: 10, color: '#94a3b8' }}>Avg Place</div>
+                  <div style={{ fontSize: 15, fontWeight: 900, color: '#FFD60A' }}>{headerSummary.avgPlace.toFixed(2)}</div>
+                </div>
+              </div>
+            ) : (
+              <button
+                onClick={() => setTab('live')}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  padding: '6px 12px',
+                  borderRadius: 7,
+                  border: '1px solid rgba(255, 214, 10, 0.35)',
+                  background: 'rgba(255, 214, 10, 0.08)',
+                  color: '#FFD60A',
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <LogIn size={13} /> {lang === 'vi' ? 'Đăng nhập Riot ID (Xem Lịch Sử & Danh Hiệu)' : 'Sign in with Riot ID'}
+              </button>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            {updateInfo?.hasUpdate && (
+              <button
+                onClick={() => setTab('settings')}
+                title={`Có bản mới v${updateInfo.latestVersion} — Bấm để tải và cài đè`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  padding: '6px 10px',
+                  borderRadius: 7,
+                  border: '1px solid rgba(255, 42, 133, 0.55)',
+                  background: 'linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(255, 214, 10, 0.16))',
+                  color: '#fdf2f8',
+                  fontSize: 11.5,
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                }}
+              >
+                <Download size={13} /> v{updateInfo.latestVersion}
+              </button>
+            )}
+            {meta?.syncedAt && (
+              <span style={{ fontSize: 11, color: 'var(--season-text-muted)' }}>
+                {t.lastSync}: {new Date(meta.syncedAt).toLocaleTimeString()}
+              </span>
+            )}
             <button
-              key={item.key}
-              onClick={() => setTab(item.key)}
+              onClick={handleSync}
+              disabled={syncing}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                padding: '7px 13px',
-                borderRadius: 8,
-                border: active ? '1px solid var(--season-prism-pink)' : '1px solid transparent',
-                background: active
-                  ? 'linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(0, 245, 212, 0.12))'
-                  : 'transparent',
-                color: active ? 'var(--season-text-primary)' : 'var(--season-text-muted)',
-                fontSize: 12.5,
-                fontWeight: active ? 700 : 600,
+                padding: '6px 12px',
+                borderRadius: 7,
+                border: '1px solid rgba(255, 214, 10, 0.45)',
+                background: 'rgba(255, 214, 10, 0.14)',
+                color: 'var(--season-text-primary)',
+                fontSize: 12,
+                fontWeight: 700,
                 cursor: 'pointer',
-                whiteSpace: 'nowrap',
               }}
             >
-              {item.icon}
-              {item.label}
+              <RefreshCw size={13} /> {syncing ? t.syncing : t.syncNow}
             </button>
-          );
-        })}
-      </nav>
+
+            <button
+              onClick={() => api.toggleOverlay()}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                padding: '6px 12px',
+                borderRadius: 7,
+                border: '1px solid rgba(0, 245, 212, 0.48)',
+                background: 'rgba(0, 245, 212, 0.12)',
+                color: 'var(--season-prism-cyan)',
+                fontSize: 12,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              <Layers size={13} /> {t.toggleOverlay}
+            </button>
+          </div>
+        </header>
 
       {error && (
         <div style={{ padding: '8px 16px', background: 'rgba(239,68,68,0.16)', color: '#fca5a5', fontSize: 12 }}>
@@ -528,7 +742,21 @@ const MainDesktopApp: React.FC = () => {
           {tab === 'tools' && (
             <ToolsView pinnedComp={pinnedComp} comps={meta?.comps || []} lang={lang} />
           )}
-          {tab === 'live' && <LiveMatchView lang={lang} />}
+          {tab === 'live' && (
+            <LiveMatchView
+              lang={lang}
+              champions={meta?.champions}
+              traits={meta?.traits}
+              itemsCatalog={meta?.catalog?.items}
+              account={riotAccount}
+              profile={riotProfile}
+              loadingProfile={loadingProfile}
+              profileErr={profileErr}
+              onLoginAccount={handleLoginRiotAccount}
+              onRefreshProfile={handleRefreshRiotProfile}
+              onLogoutAccount={handleLogoutRiotAccount}
+            />
+          )}
           {tab === 'settings' && (
             <SettingsView
               meta={meta}
@@ -546,6 +774,7 @@ const MainDesktopApp: React.FC = () => {
           )}
         </main>
       </AltBuildProvider>
+      </div>
     </div>
   );
 };

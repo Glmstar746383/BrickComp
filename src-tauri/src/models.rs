@@ -380,6 +380,8 @@ pub struct LiveGameState {
     pub game_mode: Option<String>,
     pub game_time: i64,
     pub active_player_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub client_riot_id: Option<String>,
     #[serde(default)]
     pub players: Vec<LivePlayer>,
     pub mode: String,
