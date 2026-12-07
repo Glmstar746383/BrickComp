@@ -1,0 +1,1984 @@
+{
+  "DA_18_BigGrabBag": [
+    "Túi Đồ Cỡ Đại"
+  ],
+  "DA_18_BlossomTraitAugment": [
+    "Tiếng Gọi Hoa Linh"
+  ],
+  "DA_18_BranchingOut": [
+    "Phân Nhánh",
+    "Phân Nhánh+",
+    "Branching Out",
+    "Branching Out+"
+  ],
+  "DA_18_CaretakersAlly": [
+    "Đồng Minh Của Bụt",
+    "Caretaker's Ally"
+  ],
+  "DA_18_CovenTraitAugment": [
+    "Tín Đồ Tiên Hắc Ám"
+  ],
+  "DA_18_CovenTraitAugment_LootToAP": [
+    "Tà Thuật"
+  ],
+  "DA_18_DuoQueue": [
+    "Hàng Chờ Đấu Đôi",
+    "Duo Queue"
+  ],
+  "DA_18_ElderwoodTraitAugment": [
+    "Thiên Nhiên Che Chở"
+  ],
+  "DA_18_FOURcing": [
+    "Ép Bốn",
+    "FOURcing"
+  ],
+  "DA_18_FaeTraitAugment": [
+    "Phình Đại",
+    "Hóa Lớn"
+  ],
+  "DA_18_FloraFatalisAugmentPlus": [
+    "Thực Vật Hấp Thụ"
+  ],
+  "DA_18_GoodForSomethingI": [
+    "Được Cái Này Mất Cái Kia I",
+    "Được Này Mất Kia I",
+    "Good For Something"
+  ],
+  "DA_18_InfernoTraitAugment": [
+    "Bùng Cháy"
+  ],
+  "DA_18_LunarTraitAugment": [
+    "Mặt Trời và Mặt Trăng"
+  ],
+  "DA_18_LunarTraitAugmentPlus": [
+    "Mặt Trời và Mặt Trăng+"
+  ],
+  "DA_18_LuxAugmentII": [
+    "Tinh Thông Mọi Tộc"
+  ],
+  "DA_18_OneTwoFive": [
+    "Một, Hai, Năm!",
+    "One, Two, Five!"
+  ],
+  "DA_18_OnesTwosThree": [
+    "Một, Hai, Ba"
+  ],
+  "DA_18_PrimalAugment_Sivir": [
+    "Quái Thú Bên Trong+",
+    "Quái Thú Bên Trong"
+  ],
+  "DA_18_ResidualMagic": [
+    "Dư Âm Ma Thuật",
+    "Dư Âm Ma Thuật +",
+    "Dư Âm Ma Thuật ++"
+  ],
+  "DA_18_RiftbeastTraitAugment": [
+    "Quái Rừng Omega"
+  ],
+  "DA_18_RivalsAugment": [
+    "Không Đối Thủ"
+  ],
+  "DA_18_SolarTraitAugment": [
+    "Sự Lựa Chọn của Mặt Trời"
+  ],
+  "DA_18_SprykinAugment": [
+    "Lông Xù Bé Nhỏ"
+  ],
+  "DA_18_WeightTheWorth": [
+    "Xứng Đáng Chờ Đợi",
+    "Weight The Worth"
+  ],
+  "DA_18_WispRebatePlus": [
+    "Tinh Linh Hoàn Tiền",
+    "Tinh Linh Hoàn Tiền+"
+  ],
+  "DA_19_AimHigh": [
+    "Hướng Tới Đỉnh Cao",
+    "Aim High"
+  ],
+  "DA_19_ArcanistCrown": [
+    "Vương Miện Pháp Sư",
+    "Vương Miện Arcanist",
+    "Arcanist Crown",
+    "Vòng Tròn Pháp Sư",
+    "Vòng Tròn Arcanist",
+    "Arcanist Circlet"
+  ],
+  "DA_19_ChoreographerCrown": [
+    "Vương Miện Biên Đạo",
+    "Vương Miện Choreographer",
+    "Choreographer Crown",
+    "Choreographer Circlet",
+    "Vòng Tròn Choreographer"
+  ],
+  "DA_19_DemonVisionCrown": [
+    "Vòng Tròn Rock",
+    "Vương Miện Rock",
+    "Rock Circlet",
+    "Rock Crown"
+  ],
+  "DA_19_HeartsteelCrown": [
+    "Vòng Tròn Heartsteel",
+    "Vương Miện Heartsteel",
+    "Heartsteel Circlet",
+    "Heartsteel Crown"
+  ],
+  "DA_19_HeartsteelPrismaticTour": [
+    "Heartsteel Prismatic Tour",
+    "Heartsteel Prismatic Tour+",
+    "Prismatic Tour Heartsteel",
+    "Prismatic Tour Heartsteel+"
+  ],
+  "DA_19_HitmakerCrown": [
+    "Vòng Tròn Hitmaker",
+    "Vương Miện Hitmaker",
+    "Hitmaker Circlet",
+    "Hitmaker Crown"
+  ],
+  "DA_19_IllBeatsCrown": [
+    "Vòng Tròn Illbeats",
+    "Vương Miện Illbeats",
+    "Illbeats Circlet",
+    "Illbeats Crown"
+  ],
+  "DA_19_IonicSparkCrown": [
+    "Mordekaiser Poro Cổ Vũ",
+    "Vương Miện Ionic Spark",
+    "Vòng Tròn Ionic Spark",
+    "Ionic Spark Circlet",
+    "Ionic Spark Crown"
+  ],
+  "DA_19_IonicSparkPrismaticTour": [
+    "Nhạc Hội Muôn Màu Ionic Spark",
+    "Ionic Spark Prismatic Tour+",
+    "Prismatic Tour Ionic Spark",
+    "Prismatic Tour Ionic Spark+",
+    "Ionic Spark Prismatic Tour"
+  ],
+  "DA_19_JazzCrown": [
+    "Vòng Tròn Hiền Giả",
+    "Vương Miện Jazz",
+    "Vòng Tròn Jazz",
+    "Jazz Circlet",
+    "Jazz Crown"
+  ],
+  "DA_19_KDACrown": [
+    "Vòng Tròn K/DA",
+    "Vương Miện K/DA",
+    "K/DA Circlet",
+    "K/DA Crown"
+  ],
+  "DA_19_KDAPrismaticTour": [
+    "Nhạc Hội Muôn Màu K/DA",
+    "K/DA Nhạc Hội Muôn Màu+",
+    "Prismatic Tour K/DA",
+    "Prismatic Tour K/DA+",
+    "K/DA Prismatic Tour",
+    "K/DA Prismatic Tour+"
+  ],
+  "DA_19_ManagerCirclet": [
+    "Vòng Tròn Hiền Giả",
+    "Vòng Tròn Manager",
+    "Manager Circlet"
+  ],
+  "DA_19_MosherCrown": [
+    "Vương Miện Đồ Tể",
+    "Vương Miện Slayer",
+    "Slayer Crown",
+    "Vòng Tròn Đồ Tể",
+    "Vòng Tròn Slayer",
+    "Slayer Circlet"
+  ],
+  "DA_19_OceanSongCrown": [
+    "Beach Pop Circlet",
+    "Beach Pop Crown",
+    "Vòng Tròn Beach Pop",
+    "Vương Miện Beach Pop"
+  ],
+  "DA_19_PentakillCrown": [
+    "Pentakill Circlet",
+    "Vương Miện Pentakill",
+    "Vòng Tròn Pentakill",
+    "Pentakill Crown"
+  ],
+  "DA_19_PentakillPrismaticTour": [
+    "Nhạc Hội Muôn Màu Pentakill",
+    "Prismatic Tour Pentakill",
+    "Pentakill Prismatic Tour"
+  ],
+  "DA_19_PentakillPrismaticTourPlus": [
+    "Pentakill Prismatic Tour+",
+    "Prismatic Tour Pentakill+"
+  ],
+  "DA_19_PyramidScheme": [
+    "Mô Hình Đa Cấp Độ",
+    "Mô Hình Đa Cấp",
+    "Pyramid Scheme"
+  ],
+  "DA_19_PyramidScheme_Level2": [
+    "Mô Hình Đa Cấp, Cấp 2",
+    "Pyramid Scheme, Level 3",
+    "Mô Hình Đa Cấp, Cấp 4",
+    "Pyramid Scheme, Level 5",
+    "Mô Hình Đa Cấp, Cấp 6",
+    "Pyramid Scheme, Level 7",
+    "Mô Hình Đa Cấp, Cấp 8",
+    "Mô Hình Đa Cấp, Tầng 2",
+    "Mô Hình Đa Cấp, Tầng 3",
+    "Mô Hình Đa Cấp, Tầng 4",
+    "Mô Hình Đa Cấp, Tầng 5",
+    "Mô Hình Đa Cấp, Tầng 6",
+    "Mô Hình Đa Cấp, Tầng 7",
+    "Mô Hình Đa Cấp, Tầng 8",
+    "Pyramid Scheme, Level 2",
+    "Pyramid Scheme, Level 4",
+    "Pyramid Scheme, Level 6",
+    "Pyramid Scheme, Level 8"
+  ],
+  "DA_19_RareCollection": [
+    "Bộ Sưu Tập Hiếm",
+    "Rare Collection"
+  ],
+  "DA_19_RenegadeCrown": [
+    "Vương Miện Ngoại Đạo",
+    "Vương Miện Renegade",
+    "Renegade Crown",
+    "Vòng Tròn Renegade",
+    "Renegade Circlet"
+  ],
+  "DA_19_SwiftstrikerCrown": [
+    "Vương Miện Tốc Kích",
+    "Vương Miện Swiftstriker",
+    "Swiftstriker Crown",
+    "Swiftstriker Circlet",
+    "Vòng Tròn Swiftstriker"
+  ],
+  "DA_19_TrueDamageCrown": [
+    "True Damage Circlet",
+    "Vương Miện True Damage",
+    "Vòng Tròn True Damage",
+    "True Damage Crown"
+  ],
+  "DA_19_TrueDamagePrismaticTour": [
+    "True Damage Prismatic Tour",
+    "Prismatic Tour True Damage"
+  ],
+  "DA_19_VirtuososCrown": [
+    "Vương Miện Cổ Điển",
+    "Vương Miện Classical",
+    "Classical Crown",
+    "Vòng Tròn Cổ Điển",
+    "Vòng Tròn Classical",
+    "Classical Circlet"
+  ],
+  "DA_AdvancedLoan": [
+    "Vay Tạm Ứng",
+    "Vay Tạm Ứng+",
+    "Advanced Loan",
+    "Advanced Loan+"
+  ],
+  "DA_Annie19_HeroAugment": [
+    "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
+    "Tibbers! Tớ Không Thấy Sân Khấu",
+    "Tibbers! I Can't See the Stage"
+  ],
+  "DA_ArcaneViktory": [
+    "Arcane Viktor-y"
+  ],
+  "DA_ArmedAndGenerous": [
+    "Vũ Trang Và Hào Phóng",
+    "Vũ Trang & Hào Phóng",
+    "Armed and Generous"
+  ],
+  "DA_ArmorStand": [
+    "Giá Treo Giáp",
+    "Armor Stand"
+  ],
+  "DA_Ascension": [
+    "Thăng Hoa",
+    "Ascension"
+  ],
+  "DA_Augment19_Heartsteel_BigSolo": [
+    "Màn Solo Đỉnh Cao",
+    "Chơi Lớn",
+    "Big Solo"
+  ],
+  "DA_Augment19_Heartsteel_SmallSquad": [
+    "Biệt Đội Nhỏ",
+    "Đội Hình Nhỏ Gọn",
+    "Small Squad"
+  ],
+  "DA_Augment19_Manager_ManagementTrack": [
+    "Tiến Trình Quản Lý",
+    "Lộ Trình Quản Lý",
+    "Management Track"
+  ],
+  "DA_Augment19_Manager_StakeholderMeeting": [
+    "Quản lý các bên liên quan",
+    "Quản Lý Cổ Đông",
+    "Stakeholder Management"
+  ],
+  "DA_Augment19_Manager_StakeholderMeetingLate": [
+    "Quản Lý Cổ Đông+",
+    "Stakeholder Management+"
+  ],
+  "DA_AugmentedPower": [
+    "Nâng Tầm Uy Lực",
+    "Augmented Power"
+  ],
+  "DA_BacklineBlueprint": [
+    "Sơ Đồ Tuyến Sau",
+    "Backline Blueprint"
+  ],
+  "DA_BackupBows": [
+    "Cung Dự Phòng",
+    "Backup Bows"
+  ],
+  "DA_BandOfThieves": [
+    "Băng Trộm",
+    "Band of Thieves"
+  ],
+  "DA_BandOfThievesII": [
+    "Băng Trộm II",
+    "Băng Trộm II+",
+    "Băng Trộm II++",
+    "Band of Thieves II",
+    "Band of Thieves II+",
+    "Band of Thieves II++"
+  ],
+  "DA_BaronsLair": [
+    "Hang Ổ Baron",
+    "Baron's Lair"
+  ],
+  "DA_BattleOfTheBands": [
+    "Ban Nhạc Đại Chiến",
+    "Đại Chiến Ban Nhạc",
+    "Battle of the Bands"
+  ],
+  "DA_BeltOverflow": [
+    "Đam Mê Đai Lưng",
+    "Belt Overflow"
+  ],
+  "DA_BeltSmith1": [
+    "Thợ Rèn Đai",
+    "Thợ Rèn Đai I",
+    "Beltsmith"
+  ],
+  "DA_BeltSmith2": [
+    "Thợ Rèn Đai II",
+    "Beltsmith II"
+  ],
+  "DA_BirthdayPresent": [
+    "Quà Sinh Nhật",
+    "Birthday Present"
+  ],
+  "DA_BirthdayReunion": [
+    "Sinh Nhật Đoàn Tụ",
+    "Birthday Reunion"
+  ],
+  "DA_BlackthornTraitAugment": [
+    "Chiết Xuất Trang Bị"
+  ],
+  "DA_BodyguardTraining": [
+    "Huấn Luyện Cận Vệ",
+    "Bodyguard Training"
+  ],
+  "DA_BonusGift": [
+    "Quà Tặng Thêm",
+    "Quà Tặng Thêm+",
+    "Bonus Gifts",
+    "Bonus Gifts+"
+  ],
+  "DA_BoosterBox": [
+    "Hộp Tăng Cường",
+    "Booster Box"
+  ],
+  "DA_BoosterPack": [
+    "Gói Tăng Cường",
+    "Gói Tăng Cường+",
+    "Gói Tăng Cường++",
+    "Booster Pack"
+  ],
+  "DA_BoosterPackPlus": [
+    "Gói Tăng Cường+",
+    "Booster Pack+"
+  ],
+  "DA_BoosterPackPlusPlus": [
+    "Gói Tăng Cường++",
+    "Booster Pack++"
+  ],
+  "DA_BoxingLessons": [
+    "Tập Chịu Đòn",
+    "Boxing Lessons"
+  ],
+  "DA_BronzeForLifeI": [
+    "Tất Tay Bậc Đồng I",
+    "Bronze For Life"
+  ],
+  "DA_BronzeForLifeII": [
+    "Tất Tay Bậc Đồng II",
+    "Bronze For Life II"
+  ],
+  "DA_BuildABud": [
+    "Tự Lập Đội",
+    "Người Bạn Vàng",
+    "Chế Tạo Bằng Hữu",
+    "Build A Bud"
+  ],
+  "DA_BundleOShrooms": [
+    "Bó Nấm",
+    "Bundle o' Shrooms"
+  ],
+  "DA_BundleOShrooms__19s": [
+    "Bundle o' Shrooms",
+    "Bó Nấm"
+  ],
+  "DA_BuriedTreasuresIII": [
+    "Kho Báu Chôn Giấu III",
+    "Kho Báu Chôn Giấu",
+    "Buried Treasures III"
+  ],
+  "DA_CalculatedLoss": [
+    "Thua Có Tính Toán",
+    "Calculated Loss"
+  ],
+  "DA_CallToChaos": [
+    "Triệu Gọi Hỗn Mang",
+    "Call To Chaos"
+  ],
+  "DA_CalledShot": [
+    "Đòn Quyết Định",
+    "Called Shot"
+  ],
+  "DA_CapitalGainsI": [
+    "Tăng Vốn I",
+    "Capital Gains"
+  ],
+  "DA_CapitalGainsII": [
+    "Tăng Vốn II",
+    "Capital Gains II"
+  ],
+  "DA_CaretakersFavor": [
+    "Chúc Phúc Của Bụt",
+    "Caretaker's Favor"
+  ],
+  "DA_CarveAPath": [
+    "Mở Lối",
+    "Carve a Path"
+  ],
+  "DA_CasterApprentice": [
+    "Thuật Sư Tập Sự",
+    "Pháp Sư Tập Sự",
+    "Caster Apprentice"
+  ],
+  "DA_CelestialBlessingI": [
+    "Phước Lành Vũ Trụ I",
+    "Celestial Blessing"
+  ],
+  "DA_CelestialBlessingII": [
+    "Phước Lành Vũ Trụ II",
+    "Celestial Blessing II"
+  ],
+  "DA_CelestialBlessingIII": [
+    "Phước Lành Vũ Trụ III",
+    "Celestial Blessing III"
+  ],
+  "DA_ChaliceOfPowerAugment": [
+    "Cốc Sức Mạnh",
+    "Chalice of Power"
+  ],
+  "DA_ChallengersGrace": [
+    "Ân Huệ Thách Đấu",
+    "Challenger's Grace"
+  ],
+  "DA_ChampDelivery": [
+    "Phân Phối Tướng",
+    "Phân Phối Tướng+",
+    "Phân Phối Tướng++",
+    "Champ Delivery",
+    "Champ Delivery+",
+    "Champ Delivery++"
+  ],
+  "DA_ChampionAirdrop": [
+    "Tiếp Tế Tướng",
+    "Thả Dù Tướng",
+    "Champion Airdrop"
+  ],
+  "DA_CheatCode": [
+    "Cheat Code",
+    "Mã Gian Lận"
+  ],
+  "DA_CheatCodeGold": [
+    "Cheat Code II",
+    "Mã Gian Lận II"
+  ],
+  "DA_CheatCodePrismatic": [
+    "Mã Gian Lận III",
+    "Cheat Code III"
+  ],
+  "DA_Choreographer19_DanceParty": [
+    "Đại Tiệc Khiêu Vũ",
+    "Tiệc Nhảy",
+    "Dance Party"
+  ],
+  "DA_Classical19_CombatAugment": [
+    "Lưu Danh Nhà Hát",
+    "Immortalized in Theater"
+  ],
+  "DA_ClearMind": [
+    "Thông Thoáng",
+    "Clear Mind"
+  ],
+  "DA_ClockworkAccelerator": [
+    "Động Cơ Tăng Tốc",
+    "Clockwork Accelerator"
+  ],
+  "DA_Cloning": [
+    "Nhân Bản",
+    "Nhân Bản Vô Tính",
+    "Cloning"
+  ],
+  "DA_ClutteredMind": [
+    "Bừa Bộn",
+    "Cluttered Mind"
+  ],
+  "DA_CognitiveOverload": [
+    "Quá Tải Tư Duy",
+    "Cognitive Overload"
+  ],
+  "DA_CognitiveTax": [
+    "Thuế Nhận Thức",
+    "Thuế Nhận Thức+",
+    "Cognitive Tax",
+    "Cognitive Tax+"
+  ],
+  "DA_ComebackStory": [
+    "Cố Gắng Lật Kèo",
+    "Comeback Story"
+  ],
+  "DA_CommerceCore": [
+    "Trung Tâm Thương Mại",
+    "Commerce Core"
+  ],
+  "DA_ComponentBuffet": [
+    "Đại Tiệc Trang Bị",
+    "Component Buffet"
+  ],
+  "DA_ComponentQuest": [
+    "Nhiệm Vụ Trang Bị",
+    "Component Quest"
+  ],
+  "DA_ConstructACompanion": [
+    "Người Bạn Vàng",
+    "Construct a Companion"
+  ],
+  "DA_CookingPot": [
+    "Nồi Nấu Ăn",
+    "Cooking Pot"
+  ],
+  "DA_Coronation": [
+    "Lên Ngôi Vương"
+  ],
+  "DA_Corrosion": [
+    "Ăn Mòn",
+    "Corrosion"
+  ],
+  "DA_CountingStars": [
+    "Đếm Những Vì Sao",
+    "Counting Stars"
+  ],
+  "DA_CraftedCrafting": [
+    "Khéo Tay Hay Làm",
+    "Crafted Crafting"
+  ],
+  "DA_CritQuintessence": [
+    "Crit Rune",
+    "Ngọc Chí Mạng +",
+    "Ngọc Chí Mạng",
+    "Ngọc Chí Mạng+",
+    "Crit Rune+"
+  ],
+  "DA_CryMeARiver": [
+    "Giọt Lệ Bi Ai",
+    "Cry Me A River"
+  ],
+  "DA_CursedCrown": [
+    "Vương Miện Hắc Hóa",
+    "Cursed Crown"
+  ],
+  "DA_CyberneticImplants_Gold": [
+    "Cấy Ghép Siêu Công Nghệ",
+    "Cybernetic Implants"
+  ],
+  "DA_CyberneticUplink_Gold": [
+    "Trí Tuệ Siêu Công Nghệ",
+    "Cybernetic Uplink"
+  ],
+  "DA_DangerousDuet": [
+    "Strange Duet",
+    "Song Ca Kỳ Lạ"
+  ],
+  "DA_DangerousDuetII": [
+    "Strange Duet II",
+    "Song Ca Kỳ Lạ II"
+  ],
+  "DA_DangerousDuetIII": [
+    "Strange Duet III",
+    "Song Ca Kỳ Lạ III"
+  ],
+  "DA_DeadlierBlades": [
+    "Kiếm Tử Thần",
+    "Deadlier Blades"
+  ],
+  "DA_DeadlierCaps": [
+    "Mũ Tử Thần",
+    "Deadlier Caps"
+  ],
+  "DA_DemonVision19_Deathbringer": [
+    "Tử Thần",
+    "Sứ Giả Tử Thần",
+    "Deathbringer"
+  ],
+  "DA_DemonVision19_RockAllNite": [
+    "Rock Xuyên Màn Đêm",
+    "Rock Thâu Đêm",
+    "Rock All Nite"
+  ],
+  "DA_DoubleTrouble": [
+    "Cặp Đôi Hoàn Cảnh",
+    "Double Trouble"
+  ],
+  "DA_Dummify": [
+    "Hình Nhân Hóa",
+    "Dummify"
+  ],
+  "DA_DuplicatorDeal": [
+    "Duplicator Deal",
+    "Ưu Đãi Nhân Bản"
+  ],
+  "DA_EarlyLearnings": [
+    "Bài Học Sơ Khai",
+    "Early Learnings"
+  ],
+  "DA_ElectrochargeI": [
+    "Tụ Điện I",
+    "Electrocharge"
+  ],
+  "DA_ElectrochargeII": [
+    "Tụ Điện II",
+    "Electrocharge II"
+  ],
+  "DA_Elise19_HeroAugment": [
+    "Vết Cắn",
+    "Bite Marks"
+  ],
+  "DA_EpicRolldown": [
+    "Xúc Xắc Hoành Tráng",
+    "Epic Rolldown"
+  ],
+  "DA_Epoch": [
+    "Kỷ Nguyên",
+    "Kỷ Nguyên+",
+    "Epoch",
+    "Epoch+"
+  ],
+  "DA_ExclusiveCustomization": [
+    "Lựa Chọn Độc Quyền",
+    "Lựa Chọn Độc Quyền II",
+    "Exclusive Customization"
+  ],
+  "DA_Expedition": [
+    "Cuộc Viễn Chinh",
+    "Expedition"
+  ],
+  "DA_ExplosiveGrowth": [
+    "Tăng Trưởng Bùng Nổ",
+    "Tăng Trưởng Bùng Nổ+",
+    "Explosive Growth",
+    "Explosive Growth+"
+  ],
+  "DA_ExtraBuckles": [
+    "Khóa Dự Phòng",
+    "Extra Buckles"
+  ],
+  "DA_FeelingLucky": [
+    "Cảm Thấy May Mắn",
+    "Feeling Lucky+",
+    "Cảm Thấy May Mắn+",
+    "Feeling Lucky"
+  ],
+  "DA_FighterApprentice": [
+    "Đấu Sĩ Tập Sự",
+    "Fighter Apprentice"
+  ],
+  "DA_FighterFlight": [
+    "Phi Đội Đấu Sĩ",
+    "Chiến Hoặc Chạy",
+    "Fighter Flight",
+    "Chiến hoặc Chạy"
+  ],
+  "DA_FighterFlightII": [
+    "Phi Đội Đấu Sĩ II",
+    "Chiến Hoặc Chạy II",
+    "Fighter Flight II"
+  ],
+  "DA_FindYourCenter": [
+    "Tiền Vệ Trung Tâm",
+    "Find Your Center"
+  ],
+  "DA_Flexible": [
+    "Linh Hoạt",
+    "Flexible"
+  ],
+  "DA_FlowingTears": [
+    "Lệ Lưu Ly",
+    "Flowing Tears"
+  ],
+  "DA_FocusedFire": [
+    "Tập Trung Hỏa Lực",
+    "Focused Fire"
+  ],
+  "DA_ForgeAFriend": [
+    "Chế Tạo Bằng Hữu",
+    "Forge A Friend"
+  ],
+  "DA_ForgedInStrength": [
+    "Tôi Luyện Sức Mạnh",
+    "Forged In Strength"
+  ],
+  "DA_FourFourTime": [
+    "Nhịp 4/4",
+    "4/4 Time"
+  ],
+  "DA_FrontlineFoundation": [
+    "Củng Cố Tuyến Trước",
+    "Frontline Foundation"
+  ],
+  "DA_FutureFocused": [
+    "Định Hướng Tương Lai",
+    "Future Focused"
+  ],
+  "DA_GainGold": [
+    "Nhận 21 Vàng",
+    "Nhận @Gold@ Vàng",
+    "Nhận 21 Vàng+",
+    "Gain 21 Gold",
+    "Gain 21 Gold+"
+  ],
+  "DA_GainGold__19g": [
+    "Tải Xuống Tri Thức II",
+    "Knowledge Download II"
+  ],
+  "DA_GiantAndMighty": [
+    "To Lớn & Mạnh Mẽ",
+    "Giant and Mighty"
+  ],
+  "DA_GildedSteel": [
+    "Thép Mạ Vàng",
+    "Gilded Steel"
+  ],
+  "DA_GlassCannon_Gold": [
+    "Lấy Công Bù Thủ II",
+    "Glass Cannon II"
+  ],
+  "DA_GlassCannon_Silver": [
+    "Lấy Công Bù Thủ I",
+    "Glass Cannon"
+  ],
+  "DA_Glitterbomb19_RerollExe": [
+    "reroll.exe"
+  ],
+  "DA_GoingLong": [
+    "Thích Mở Rộng",
+    "Going Long"
+  ],
+  "DA_GoldDestiny": [
+    "Vận Mệnh Vàng",
+    "Vận Mệnh Vàng+",
+    "Gold Destiny",
+    "Gold Destiny+"
+  ],
+  "DA_GoldenEgg": [
+    "Rồng Đẻ Trứng Vàng",
+    "The Golden Egg"
+  ],
+  "DA_GoldenGamble": [
+    "Ván Cược Hoàng Kim",
+    "Ván Cược Hoàng Kim+",
+    "Ván Cược Hoàng Kim++",
+    "Golden Gamble",
+    "Golden Gamble+",
+    "Golden Gamble++"
+  ],
+  "DA_GoodFOURtune": [
+    "May Mắn Nhân Bốn",
+    "Good FOURtune"
+  ],
+  "DA_GroupHugI": [
+    "Ôm Tập Thể I",
+    "Group Hug"
+  ],
+  "DA_GroupHugII": [
+    "Ôm Tập Thể II",
+    "Group Hug II"
+  ],
+  "DA_HardBargain": [
+    "Thương Vụ Khó Xơi",
+    "Hard Bargain"
+  ],
+  "DA_HardCommit": [
+    "Chỉ Một Con Đường",
+    "Hard Commit"
+  ],
+  "DA_HealingOrbsI": [
+    "Cầu Hồi Phục I",
+    "Healing Orbs"
+  ],
+  "DA_HealingOrbsII": [
+    "Cầu Hồi Phục II",
+    "Healing Orbs II"
+  ],
+  "DA_HeartOfSteel": [
+    "Trái Tim Sắt Đá",
+    "Heart of Steel"
+  ],
+  "DA_Heavenscale19_TheImmortalJourney": [
+    "Hành Trình Bất Tử",
+    "The Immortal Journey"
+  ],
+  "DA_HedgeFund": [
+    "Quỹ Phòng Hộ",
+    "Quỹ Phòng Hộ+",
+    "Hedge Fund"
+  ],
+  "DA_HeroicGrabBag": [
+    "Túi Đồ Siêu Hùng",
+    "Túi Đồ Siêu Hùng+",
+    "Túi Đồ Siêu Hùng++",
+    "Heroic Grab Bag",
+    "Heroic Grab Bag+",
+    "Heroic Grab Bag++"
+  ],
+  "DA_HoldTheLine": [
+    "Giữ Vững Hàng Ngũ",
+    "Hold the Line"
+  ],
+  "DA_Hustler": [
+    "Sống Vội",
+    "Hustler"
+  ],
+  "DA_InfinityProtection": [
+    "Bảo Hộ Vô Tận",
+    "Infinity Protection"
+  ],
+  "DA_InvestedPlus": [
+    "Đầu Tư+",
+    "Đầu Tư++",
+    "Invested+",
+    "Invested++"
+  ],
+  "DA_InvestmentStrategy": [
+    "Chiến Thuật Đầu Tư II",
+    "Investment Strategy II"
+  ],
+  "DA_InvestmentStrategyI": [
+    "Chiến Thuật Đầu Tư I",
+    "Investment Strategy"
+  ],
+  "DA_IonicSpark19_ForeverBurningBrighter": [
+    "Mãi Mãi Cháy Sáng",
+    "Forever Burning Brighter"
+  ],
+  "DA_IonicSpark19_LightUpTheSky": [
+    "Thắp Sáng Bầu Trời",
+    "Light up the Sky"
+  ],
+  "DA_IonicSpark19_OurHeartsAligned": [
+    "Trái Tim Hòa Nhịp",
+    "Our Hearts Aligned"
+  ],
+  "DA_IronAssets": [
+    "Kho Báu Sắt",
+    "Iron Assets"
+  ],
+  "DA_ItemGrabBag": [
+    "Tiếp Tế Trang Bị I",
+    "Tiếp Tế Trang Bị",
+    "Item Grab Bag"
+  ],
+  "DA_ItsMeBaby": [
+    "Là Ta Đây",
+    "It's Me, Baby"
+  ],
+  "DA_Jazz19_DigOnThis": [
+    "Tận Hưởng Nào",
+    "Dig on This"
+  ],
+  "DA_JeweledLotus_I": [
+    "Khảm Bảo Thạch I",
+    "Jeweled Lotus"
+  ],
+  "DA_JeweledLotus_II": [
+    "Khảm Bảo Thạch II",
+    "Jeweled Lotus II"
+  ],
+  "DA_KDA19_RunningWild": [
+    "Tả Xung Hữu Đột",
+    "Tự Do Bứt Phá",
+    "Running Wild"
+  ],
+  "DA_KDA19_StarPower": [
+    "Sức Mạnh Siêu Sao",
+    "Star Power"
+  ],
+  "DA_Kennen19_HeroAugment": [
+    "Anh Chàng Sấm Sét",
+    "He's Electric"
+  ],
+  "DA_KickStart": [
+    "Khởi Động Nhanh",
+    "Kick Start"
+  ],
+  "DA_Kingslayer": [
+    "Đồ Vương",
+    "Kingslayer"
+  ],
+  "DA_KnowledgeDownload": [
+    "Knowledge Download",
+    "Tải Xuống Tri Thức"
+  ],
+  "DA_LateGameScaling": [
+    "Thăng Tiến Cuối Trận",
+    "Late Game Scaling"
+  ],
+  "DA_LateGameSpecialist": [
+    "Hướng Đến Hồi Kết",
+    "Late Game Specialist"
+  ],
+  "DA_LatentForge": [
+    "Lò Rèn Tiềm Ẩn",
+    "Latent Forge"
+  ],
+  "DA_LegionOfThrees": [
+    "Quân Đoàn 3 Sao",
+    "Legion Of Threes"
+  ],
+  "DA_LevelUp": [
+    "Thăng Cấp!",
+    "Khuyến Mãi Kinh Nghiệm",
+    "Level Up!"
+  ],
+  "DA_Lillia19_HeroAugment": [
+    "Nhảy Múa Tung Tăng",
+    "Dancin' n' Prancin'"
+  ],
+  "DA_LivingForge": [
+    "Chế Tạo Tại Chỗ",
+    "Living Forge"
+  ],
+  "DA_LoadedDice": [
+    "Gian Lận",
+    "Loaded Dice"
+  ],
+  "DA_LuckyGloves": [
+    "Đo Ni Đóng Giày",
+    "Đo Ni Đóng Giày+",
+    "Lucky Gloves",
+    "Lucky Gloves+"
+  ],
+  "DA_LuxurySubscription": [
+    "Gói Đăng Ký Hạng Sang",
+    "Luxury Subscription"
+  ],
+  "DA_MadScience": [
+    "Mad Science",
+    "Khoa Học Điên Rồ"
+  ],
+  "DA_MagicRoll": [
+    "Xúc Xắc Ma Pháp",
+    "Magic Roll"
+  ],
+  "DA_MakeshiftArmorI": [
+    "Giáp Tự Chế I",
+    "Makeshift Armor"
+  ],
+  "DA_MakeshiftArmorII": [
+    "Giáp Tự Chế II",
+    "Makeshift Armor II"
+  ],
+  "DA_MaliciousMonetization": [
+    "Dòng Tiền Mờ Ám",
+    "Malicious Monetization"
+  ],
+  "DA_MarksmanApprentice": [
+    "Xạ Thủ Tập Sự",
+    "Marksman Apprentice"
+  ],
+  "DA_MaxBuild": [
+    "Đội Hình Tối Ưu",
+    "Max Build"
+  ],
+  "DA_Min_Max": [
+    "Tối Đa Hóa",
+    "Min-Max"
+  ],
+  "DA_MissedConnections": [
+    "Kết Nối Gián Đoạn",
+    "Missed Connections"
+  ],
+  "DA_MoneyHungryPlus": [
+    "Cơn Khát Vàng+",
+    "Cơn Khát Vàng",
+    "Money Hungry",
+    "Money Hungry+"
+  ],
+  "DA_MoneyMonsoon": [
+    "Bão Vàng",
+    "Money Monsoon"
+  ],
+  "DA_NestingAnvils": [
+    "Gói Trang Bị Bất Ngờ",
+    "Gói Trang Bị Bất Ngờ+",
+    "Nesting Anvils",
+    "Nesting Anvils+"
+  ],
+  "DA_NestingDollsPlus": [
+    "Búp Bê Xây Tổ"
+  ],
+  "DA_NoScoutNoPivot": [
+    "NHẮM MẮT CHƠI BỪA",
+    "NO SCOUT NO PIVOT"
+  ],
+  "DA_Oceansong19_EconAugment": [
+    "Kho Báu Được Khai Quật",
+    "Kho Báu Khai Quật",
+    "Unearthed Treasure"
+  ],
+  "DA_Olaf19_HeroAugment": [
+    "Rìu Khúc Tột Đỉnh",
+    "Rìu Cao Trào",
+    "Axe Crescendo"
+  ],
+  "DA_Omelas": [
+    "Hình Nhân Hiến Tế",
+    "Hình Nhân Thế Mạng",
+    "Sacrificial Dummy"
+  ],
+  "DA_OneBuffTwoBuff": [
+    "Một Bùa, Hai Bùa",
+    "One Buff Two Buff"
+  ],
+  "DA_PandorasBench": [
+    "Hàng Chờ Pandora",
+    "Pandora's Bench"
+  ],
+  "DA_PandorasBox": [
+    "Hộp Pandora",
+    "Chiếc Hộp Pandora",
+    "Hộp Pandora I",
+    "Pandora's Box"
+  ],
+  "DA_PandorasItemsI": [
+    "Hộp Pandora I",
+    "Hộp Pandora",
+    "Pandora's Items"
+  ],
+  "DA_PandorasItemsII": [
+    "Hộp Pandora II",
+    "Trang Bị Pandora II+",
+    "Hộp Pandora II+",
+    "Pandora's Items II+"
+  ],
+  "DA_PandorasItemsIII": [
+    "Hộp Pandora III",
+    "Pandora's Items III"
+  ],
+  "DA_PartialAscension": [
+    "Bán Thăng Hoa",
+    "Partial Ascension"
+  ],
+  "DA_PatienceIsAVirtue": [
+    "Kiên Nhẫn Là Một Đức Tính",
+    "Patience Is A Virtue"
+  ],
+  "DA_PatientStudy": [
+    "Kiên Nhẫn Học Tập",
+    "Patient Study"
+  ],
+  "DA_Pentakill19_GatheringStorm": [
+    "Cuồng Phong Tích Tụ",
+    "Gathering Storm"
+  ],
+  "DA_Pilfer": [
+    "Ăn Trộm",
+    "Pilfer"
+  ],
+  "DA_Pinata": [
+    "Piñata",
+    "Hình Nhân Piñata"
+  ],
+  "DA_PlotArmor": [
+    "Hào Quang Nhân Vật Chính",
+    "Plot Armor"
+  ],
+  "DA_PortableForge": [
+    "Lò Rèn Thần Thoại",
+    "Portable Forge"
+  ],
+  "DA_PrismaticDestiny": [
+    "Vận Mệnh Kim Cương",
+    "Vận Mệnh Kim Cương+",
+    "Prismatic Destiny",
+    "Prismatic Destiny+"
+  ],
+  "DA_PrismaticTicket": [
+    "Vé Kim Cương",
+    "Prismatic Ticket"
+  ],
+  "DA_PromisedProtection": [
+    "Thệ Ước Bảo Hộ",
+    "Promised Protection"
+  ],
+  "DA_QuickStreaks": [
+    "Tích Chuỗi Nhanh",
+    "Quick Streaks"
+  ],
+  "DA_RadiantRascal": [
+    "Quang Lân Tiểu Yêu",
+    "Radiant Rascal"
+  ],
+  "DA_RadiantRelic": [
+    "Kho Thần Tích",
+    "Radiant Relics"
+  ],
+  "DA_RanduinsOmenAugment": [
+    "Khiên Băng Randuin",
+    "Randuin's Omen"
+  ],
+  "DA_Recombobulator": [
+    "Xoay Bài Tự Động",
+    "Recombobulator"
+  ],
+  "DA_Renegade19_HighRolling": [
+    "Đặt Cược Rủi Ro",
+    "Chơi Lớn",
+    "High Rolling"
+  ],
+  "DA_Renekton19_HeroAugment": [
+    "Cứu Hộ Sẵn Sàng",
+    "Cứu Hộ Đang Trực",
+    "Lifeguard on Duty"
+  ],
+  "DA_Replication": [
+    "Nhân Bản",
+    "Replication"
+  ],
+  "DA_Retribution": [
+    "Báo Oán",
+    "Retribution"
+  ],
+  "DA_ReunionShowI": [
+    "Chương Trình Đoàn Tụ",
+    "Đêm Diễn Tái Hợp",
+    "Reunion Show"
+  ],
+  "DA_ReunionShowII": [
+    "Chương Trình Đoàn Tụ II",
+    "Đêm Diễn Tái Hợp II",
+    "Reunion Show II"
+  ],
+  "DA_RollingForDays": [
+    "Xúc Xắc Vô Tận",
+    "Xúc Xắc Vô Tận I",
+    "Rolling For Days"
+  ],
+  "DA_Royalties": [
+    "Tiền Bản Quyền",
+    "Royalties"
+  ],
+  "DA_SalvageBin": [
+    "Nhà Máy Tái Chế",
+    "Nhà Máy Tái Chế+",
+    "Salvage Bin",
+    "Salvage Bin+"
+  ],
+  "DA_SeraphimsStaff": [
+    "Trượng Đại Thiên Sứ",
+    "Seraphim's Staff"
+  ],
+  "DA_Sett19_HeroAugment": [
+    "Cú Chốt",
+    "Cú Đấm Chốt Hạ",
+    "Punch Line"
+  ],
+  "DA_ShimmerscaleEssence": [
+    "Tinh Túy Kim Long",
+    "Shimmerscale Essence"
+  ],
+  "DA_ShoppingSpree": [
+    "Tín Đồ Mua Sắm"
+  ],
+  "DA_ShoppingSpree__19p": [
+    "Tín Đồ Mua Sắm",
+    "Shopping Spree"
+  ],
+  "DA_SilverDestiny": [
+    "Vận Mệnh Bạc",
+    "Vận Mệnh Bạc+",
+    "Vận Mệnh Bạc++",
+    "Silver Destiny",
+    "Silver Destiny+",
+    "Silver Destiny++"
+  ],
+  "DA_SilverSpoon": [
+    "Đặc Quyền Phú Gia",
+    "Silver Spoon"
+  ],
+  "DA_Slammin": [
+    "Hạ Đo Ván",
+    "Hạ Đo Ván+",
+    "Slammin'",
+    "Slammin'+"
+  ],
+  "DA_SliceOfLife": [
+    "Chuyện Đời Thường",
+    "Slice of Life"
+  ],
+  "DA_SlightlyMagicRoll": [
+    "Quay Trúng Thưởng",
+    "Slightly Magic Roll"
+  ],
+  "DA_SmallGrabBag": [
+    "Túi Đồ Cỡ Nhỏ",
+    "Small Grab Bag"
+  ],
+  "DA_SoloLeveling": [
+    "Tôi Thăng Cấp Một Mình",
+    "Solo Leveling"
+  ],
+  "DA_SoloPlate": [
+    "Khiên Đơn Đấu",
+    "Solo Plate"
+  ],
+  "DA_SoulAwakening": [
+    "Thức Tỉnh Linh Hồn",
+    "Soul Awakening"
+  ],
+  "DA_SpeedyDoubleKill": [
+    "Song Sát Tốc Hành",
+    "Speedy Double Kill"
+  ],
+  "DA_SpiritOfRedemption": [
+    "Linh Hồn Chuộc Tội",
+    "Spirit Of Redemption"
+  ],
+  "DA_SpreadingRoots": [
+    "Cắm Rễ Phân Tán",
+    "Cắm Rễ Phân Tán+",
+    "Spreading Roots",
+    "Spreading Roots+"
+  ],
+  "DA_StaffSmith1": [
+    "Thợ Rèn Gậy I",
+    "Staffsmith"
+  ],
+  "DA_Staffsmith": [
+    "Thợ Rèn Gậy II",
+    "Thợ Rèn Gậy I",
+    "Staffsmith",
+    "Staffsmith II",
+    "Thợ Rèn Gậy"
+  ],
+  "DA_StandUnited": [
+    "Nhất Thống",
+    "Stand United"
+  ],
+  "DA_StarOfTheShow": [
+    "Ngôi Sao Tâm Điểm",
+    "Ngôi Sao Của Đêm Diễn",
+    "Star of the Show"
+  ],
+  "DA_StatsOnStats": [
+    "Stats On Stats",
+    "Bội Thu Chỉ Số"
+  ],
+  "DA_StatsOnStatsII": [
+    "Bội Thu Chỉ Số II",
+    "Stats On Stats II"
+  ],
+  "DA_Steamroll": [
+    "Giữ Nhịp",
+    "Keeping Tempo"
+  ],
+  "DA_SubmitToThePit": [
+    "Quy Phục Đấu Trường",
+    "Submit to the Pit"
+  ],
+  "DA_SweetTreats": [
+    "Món Quà Ngọt Ngào",
+    "Sweet Treats"
+  ],
+  "DA_Swiftstriker19_DeathByAThousandCuts": [
+    "Ngàn Nhát Cắt",
+    "Death by a Thousand Cuts"
+  ],
+  "DA_SwordOverflow": [
+    "Đam Mê Kiếm",
+    "Sword Overflow"
+  ],
+  "DA_SwordSmith1": [
+    "Thợ Rèn Kiếm I",
+    "Swordsmith"
+  ],
+  "DA_Swordsmith": [
+    "Thợ Rèn Kiếm II",
+    "Thợ Rèn Kiếm I",
+    "Swordsmith",
+    "Swordsmith II",
+    "Thợ Rèn Kiếm"
+  ],
+  "DA_TacticiansKitchen": [
+    "Linh Thú Vào Bếp",
+    "Tactician's Kitchen"
+  ],
+  "DA_TankApprentice": [
+    "Đỡ Đòn Tập Sự",
+    "Tank Apprentice"
+  ],
+  "DA_TeamBuilding": [
+    "Xây Dựng Đội Hình",
+    "Team Building"
+  ],
+  "DA_ThatsThatEspresso": [
+    "Espresso",
+    "Cà Phê Espresso"
+  ],
+  "DA_TheDrop": [
+    "Cực Bốc",
+    "Đoạn Drop",
+    "The Drop"
+  ],
+  "DA_TheDropGold": [
+    "Cực Bốc II",
+    "Đoạn Drop II",
+    "The Drop II"
+  ],
+  "DA_TheGoldenDragon": [
+    "Kim Long",
+    "The Golden Dragon"
+  ],
+  "DA_TheTower": [
+    "Tòa Tháp",
+    "The Tower"
+  ],
+  "DA_TheTraitTree": [
+    "Cây Tộc/Hệ",
+    "Cây Tộc/Hệ+",
+    "Cây Tộc Hệ",
+    "Cây Tộc Hệ+",
+    "The Trait Tree",
+    "The Trait Tree+"
+  ],
+  "DA_ThreeFourTime": [
+    "3/4 Time",
+    "Nhịp 3/4"
+  ],
+  "DA_ThreeStepsAhead": [
+    "Đi Trước 3 Bước",
+    "Đi Trước Ba Bước",
+    "Three Steps Ahead"
+  ],
+  "DA_TimeSkip": [
+    "Vượt Thời Gian",
+    "Time Skip"
+  ],
+  "DA_TonsOfStatsI": [
+    "Cộng Mệt Nghỉ!",
+    "Cộng Mệt Nghỉ! I",
+    "Tons of Stats!"
+  ],
+  "DA_TonsOfStatsII": [
+    "Cộng Mệt Nghỉ! II",
+    "TONS of Stats!",
+    "Cộng Mệt Nghỉ!"
+  ],
+  "DA_TradeSector": [
+    "Khu Giao Dịch",
+    "Khu Giao Dịch+",
+    "Trade Sector",
+    "Trade Sector+"
+  ],
+  "DA_TraitLadder": [
+    "Thứ Hạng Tộc Hệ",
+    "Trait Ladder"
+  ],
+  "DA_TrueDamage19_PainIntoPassion": [
+    "Đau Thương Hóa Đam Mê",
+    "Biến Nỗi Đau Thành Đam Mê",
+    "Pain into Passion"
+  ],
+  "DA_TwinGuardians": [
+    "Song Vệ",
+    "Twin Guardians"
+  ],
+  "DA_URF": [
+    "U.R.F.",
+    "U.R.F"
+  ],
+  "DA_UpwardMobility": [
+    "Đẩy Nhanh Tiến Độ",
+    "Upward Mobility"
+  ],
+  "DA_UrfsGrabBag": [
+    "Túi Đồ Urf",
+    "Urf's Grab Bag"
+  ],
+  "DA_VIPAccess": [
+    "Hộp Mù",
+    "Blind Box"
+  ],
+  "DA_VIPAccessII": [
+    "Túi Mù II",
+    "Blind Box II",
+    "Hộp Mù II"
+  ],
+  "DA_VerticalityI": [
+    "Chỉ Một Con Đường I",
+    "Verticality"
+  ],
+  "DA_VerticalityII": [
+    "Chỉ Một Con Đường II",
+    "Verticality II"
+  ],
+  "DA_VerticalityIII": [
+    "Chỉ Một Con Đường III",
+    "Verticality III"
+  ],
+  "DA_WandOverflow": [
+    "Đam Mê Gậy",
+    "Wand Overflow"
+  ],
+  "DA_Warpath": [
+    "Đường Ra Trận",
+    "Warpath"
+  ],
+  "DA_WeStickTogether": [
+    "Kề Vai Sát Cánh",
+    "We Stick Together"
+  ],
+  "DA_WorldTour": [
+    "Lưu Diễn Thế Giới",
+    "World Tour"
+  ],
+  "DA_WorththeWait": [
+    "Chờ Đợi Xứng Đáng",
+    "Worth the Wait"
+  ],
+  "DA_WorththeWaitII": [
+    "Chờ Đợi Xứng Đáng II",
+    "Worth the Wait II"
+  ],
+  "DA_WovenMagic": [
+    "Ma Thuật Đan Kết",
+    "Woven Magic"
+  ],
+  "DA_YoungAndWildAndFree": [
+    "Trẻ, Khỏe & Tự Do",
+    "Tự Do Bứt Phá",
+    "Young and Wild and Free"
+  ],
+  "DA_YoungAndWildAndFree__19s": [
+    "Trẻ, Khỏe & Tự Do",
+    "Young and Wild and Free"
+  ],
+  "DA_ZZRotAugment": [
+    "Zz'Rot Portal",
+    "Thông Đạo Zz'Rot"
+  ],
+  "DA_ZekesHeraldAugment": [
+    "Tụ Bão Zeke",
+    "Zeke's Herald"
+  ],
+  "TFT10_Augment_CrashTestDummies": [
+    "Hình Nộm Va Chạm"
+  ],
+  "TFT10_Augment_FullyAdapted": [
+    "Thích Nghi Hoàn Hảo"
+  ],
+  "TFT10_Augment_LittleBuddies": [
+    "Những Người Bạn Nhỏ"
+  ],
+  "TFT10_Augment_Scapegoat": [
+    "Tốt Thí"
+  ],
+  "TFT11_Augment_AtWhatCost": [
+    "Cái Giá Phải Trả"
+  ],
+  "TFT11_Augment_BloodBank": [
+    "Tiền Ăn Trưa"
+  ],
+  "TFT11_Augment_OverEncumbered": [
+    "Quá Sức Gánh Vác"
+  ],
+  "TFT11_Augment_Prizefighter": [
+    "Võ Sĩ Giác Đấu"
+  ],
+  "TFT11_Augment_RadiantRefactor": [
+    "Tái Hiện Thánh Quang"
+  ],
+  "TFT11_Augment_RainingGold": [
+    "Cơn Mưa Vàng",
+    "Cơn Mưa Vàng+"
+  ],
+  "TFT11_Augment_Reinfourcement": [
+    "Tứ Phương Tiếp Viện"
+  ],
+  "TFT11_Augment_ScoreboardScrapper": [
+    "Quét Sạch Bảng Điểm"
+  ],
+  "TFT11_Augment_TinyButDeadly": [
+    "Nhỏ Mà Có Võ"
+  ],
+  "TFT6_Augment_CyberneticUplink3": [
+    "Trí Tuệ Siêu Công Nghệ I"
+  ],
+  "TFT6_Augment_Distancing": [
+    "Độc Hành I"
+  ],
+  "TFT6_Augment_Distancing2": [
+    "Độc Hành II"
+  ],
+  "TFT6_Augment_ForceOfNature": [
+    "Tuyển Nhân Sự",
+    "Tuyển Nhân Sự+"
+  ],
+  "TFT6_Augment_Keepers1": [
+    "Hộ Pháp I"
+  ],
+  "TFT6_Augment_Keepers2": [
+    "Hộ Pháp II"
+  ],
+  "TFT6_Augment_SecondWind1": [
+    "Ngọn Gió Thứ Hai"
+  ],
+  "TFT6_Augment_SecondWind2": [
+    "Sức Sống Mới II"
+  ],
+  "TFT6_Augment_SunfireBoard": [
+    "Phóng Hỏa"
+  ],
+  "TFT6_Augment_ThriftShop": [
+    "Tiêu Dùng Thông Minh"
+  ],
+  "TFT6_Augment_TinyTitans": [
+    "Khổng Lồ Hóa"
+  ],
+  "TFT7_Augment_AFK": [
+    "AFK"
+  ],
+  "TFT7_Augment_BestFriends1": [
+    "Bạn Thân I"
+  ],
+  "TFT7_Augment_BestFriends2": [
+    "Bạn Thân II"
+  ],
+  "TFT7_Augment_BigFriend": [
+    "Dựa Hơi I"
+  ],
+  "TFT7_Augment_BigFriend2": [
+    "Dựa Hơi II"
+  ],
+  "TFT7_Augment_Preparation": [
+    "Làm Nóng I"
+  ],
+  "TFT7_Augment_Preparation2": [
+    "Làm Nóng II"
+  ],
+  "TFT9_Augment_AllThatShimmers": [
+    "Kim Long Lấp Lánh",
+    "Kim Long Lấp Lánh+",
+    "All That Shimmers",
+    "All That Shimmers+"
+  ],
+  "TFT9_Augment_BardPlaybook3": [
+    "Ân Chủ Của Bụt"
+  ],
+  "TFT9_Augment_Commander_FinalAscension": [
+    "Thăng Hoa Tột Đỉnh"
+  ],
+  "TFT9_Augment_Commander_TeamingUp1": [
+    "Lập Đội"
+  ],
+  "TFT9_Augment_DravenSpoilsOfWar": [
+    "Chiến Lợi Phẩm I"
+  ],
+  "TFT9_Augment_DravenSpoilsOfWar2": [
+    "Chiến Lợi Phẩm II"
+  ],
+  "TFT9_Augment_DravenSpoilsOfWar3": [
+    "Chiến Lợi Phẩm III"
+  ],
+  "TFT9_Augment_KnowYourEnemy": [
+    "Nắm Rõ Đối Thủ",
+    "Know Your Enemy"
+  ],
+  "TFT9_Augment_OneTwosThree": [
+    "Một Hai Ba",
+    "Một, Hai, Ba",
+    "One Twos Three"
+  ],
+  "TFT9_Augment_PumpingUp": [
+    "Tiếp Sức I"
+  ],
+  "TFT9_Augment_PumpingUp2": [
+    "Tiếp Sức II"
+  ],
+  "TFT9_Augment_PumpingUp3": [
+    "Tiếp Sức III"
+  ],
+  "TFT9_Augment_RiskyMoves": [
+    "Nước Đi Liều Lĩnh"
+  ],
+  "TFT9_Augment_StarsAreBorn": [
+    "Toàn Sao Là Sao"
+  ],
+  "TFT9_Augment_StarterKit": [
+    "Bộ Khởi Đầu"
+  ],
+  "TFT9_Augment_TiniestTitanPlus": [
+    "Khổng Lồ Tí Hon"
+  ],
+  "TFT9_Augment_YouHaveMyBow": [
+    "Cây Cung Thần Tốc"
+  ],
+  "TFT_Augment_AimForTheTop": [
+    "Nhắm Tới Đỉnh Cao!"
+  ],
+  "TFT_Augment_AnExaltedAdventure": [
+    "Cuộc Phiêu Lưu Tôn Quý"
+  ],
+  "TFT_Augment_AnotherOne": [
+    "Bội Phẩm!",
+    "Bội Phẩm!+"
+  ],
+  "TFT_Augment_AuraFarming": [
+    "Aura Farming"
+  ],
+  "TFT_Augment_BackupDancers": [
+    "Vũ Công Phụ Họa"
+  ],
+  "TFT_Augment_BlazingSoul": [
+    "Linh Hồn Rực Cháy I"
+  ],
+  "TFT_Augment_BlazingSoul2": [
+    "Linh Hồn Rực Cháy II"
+  ],
+  "TFT_Augment_BloodRage": [
+    "Cuồng Huyết"
+  ],
+  "TFT_Augment_BoosterPackPlusPlus": [
+    "Gói Tăng Cường++"
+  ],
+  "TFT_Augment_ChaosEvolution": [
+    "Tiến Hóa Bất Định"
+  ],
+  "TFT_Augment_ChargeTransfer1": [
+    "Chuyển Đổi Năng Lượng I"
+  ],
+  "TFT_Augment_ChargeTransfer2": [
+    "Chuyển Đổi Năng Lượng II"
+  ],
+  "TFT_Augment_ClimbTheLadder1": [
+    "Leo Hạng I"
+  ],
+  "TFT_Augment_ClimbTheLadder2": [
+    "Leo Hạng II"
+  ],
+  "TFT_Augment_CloningFacility": [
+    "Nhà Máy Nhân Bản"
+  ],
+  "TFT_Augment_ComponentQuestRod": [
+    "Triệu Hồi Bất Tận"
+  ],
+  "TFT_Augment_CosmicRestart": [
+    "Tái Lập Vũ Trụ"
+  ],
+  "TFT_Augment_Crossfire2": [
+    "Ánh Nhìn Xuyên Thấu"
+  ],
+  "TFT_Augment_CrownguardSpirit": [
+    "Ý Chí Vương Miện"
+  ],
+  "TFT_Augment_Dhampyr1": [
+    "Hút Sinh Lực I"
+  ],
+  "TFT_Augment_EfficientShopper": [
+    "Thương Gia Khôn Ngoan"
+  ],
+  "TFT_Augment_EvilBeyondMeasure": [
+    "Tà Ác Vô Lường"
+  ],
+  "TFT_Augment_ExpectedUnexpectedness": [
+    "Kỳ Vọng Bất Ngờ",
+    "Expected Unexpectedness"
+  ],
+  "TFT_Augment_EyeForAnEye": [
+    "Ăn Miếng Trả Miếng",
+    "Ăn Miếng Trả Miếng+"
+  ],
+  "TFT_Augment_FeedTheFlames": [
+    "Nếm Mùi Lửa"
+  ],
+  "TFT_Augment_FiresalePlus": [
+    "Thanh Lý Toàn Bộ"
+  ],
+  "TFT_Augment_FoodfightTactics": [
+    "Sảnh Đông Đúc"
+  ],
+  "TFT_Augment_ForwardThinking": [
+    "Nghĩ Về Tương Lai"
+  ],
+  "TFT_Augment_FuriousBlows": [
+    "Kamekameha"
+  ],
+  "TFT_Augment_GoldForDummies": [
+    "Hình Nhân Sinh Vàng"
+  ],
+  "TFT_Augment_GoldenQuest": [
+    "Nhiệm Vụ Tích Vàng"
+  ],
+  "TFT_Augment_Golemify": [
+    "Người Đá Càn Quét"
+  ],
+  "TFT_Augment_GuardbreakerSpirit": [
+    "Ý Chỉ Xích Chùy"
+  ],
+  "TFT_Augment_HeadStart": [
+    "Khởi Đầu Chậm Trễ"
+  ],
+  "TFT_Augment_HeavyIsTheCrown": [
+    "Vương Miện Nặng Trĩu"
+  ],
+  "TFT_Augment_HeftyRolls": [
+    "Ván Cờ May Rủi"
+  ],
+  "TFT_Augment_HighVoltage": [
+    "Sét Cao Thế"
+  ],
+  "TFT_Augment_HomeCooking": [
+    "Gói Bảo Hộ"
+  ],
+  "TFT_Augment_HowlingGale": [
+    "Gió Lốc"
+  ],
+  "TFT_Augment_Incoming": [
+    "Châm Ngòi"
+  ],
+  "TFT_Augment_ItemCollector1": [
+    "Nhà Sưu Tầm Trang Bị I"
+  ],
+  "TFT_Augment_ItemCollector2": [
+    "Nhà Sưu Tầm Trang Bị II"
+  ],
+  "TFT_Augment_JustSlayer": [
+    "Sát Thủ Khát Máu"
+  ],
+  "TFT_Augment_LastSecondSave": [
+    "Cứu Trong Gang Tấc"
+  ],
+  "TFT_Augment_Lineup": [
+    "Tiền Tuyến Vững Chãi"
+  ],
+  "TFT_Augment_Misfits": [
+    "Lệch Chuẩn"
+  ],
+  "TFT_Augment_Moonlight": [
+    "Ánh Trăng"
+  ],
+  "TFT_Augment_MuseumHeist": [
+    "Phi Vụ Trang Bị"
+  ],
+  "TFT_Augment_NineLives": [
+    "Cửu Sinh"
+  ],
+  "TFT_Augment_NobleSacrifice": [
+    "Hy Sinh Cao Cả"
+  ],
+  "TFT_Augment_Overheal": [
+    "Hồi Máu Vượt Trội"
+  ],
+  "TFT_Augment_Placebo": [
+    "Giả Dược",
+    "Giả Dược+"
+  ],
+  "TFT_Augment_PocketRecombobulator": [
+    "Máy Xoay Bài Tự Động Bỏ Túi"
+  ],
+  "TFT_Augment_Protagonist": [
+    "Nhân Vật Chính"
+  ],
+  "TFT_Augment_PsychicForge": [
+    "Lò Rèn Siêu Linh"
+  ],
+  "TFT_Augment_Pyromaniac": [
+    "Hỏa Cuồng Nhân"
+  ],
+  "TFT_Augment_QualityOverQuantity": [
+    "Chất Lượng Hơn Số Lượng"
+  ],
+  "TFT_Augment_QuietQuitting": [
+    "Âm Thầm Thoái Lui"
+  ],
+  "TFT_Augment_RerollTransfer": [
+    "Tận Dụng Lượt Đổi"
+  ],
+  "TFT_Augment_RestartMission": [
+    "Tái Khởi Động Nhiệm Vụ"
+  ],
+  "TFT_Augment_RiggedShopPlus": [
+    "Cửa Hàng Gian Lận+"
+  ],
+  "TFT_Augment_SavingsAccount": [
+    "Tài Khoản Tiết Kiệm"
+  ],
+  "TFT_Augment_ShojinSpirit": [
+    "Ý Chỉ Ngọn Giáo"
+  ],
+  "TFT_Augment_SideEffects": [
+    "Phản Ứng Phụ"
+  ],
+  "TFT_Augment_SizeMatters": [
+    "Kích Cỡ Là Quan Trọng"
+  ],
+  "TFT_Augment_SpiritLink1": [
+    "Liên Kết Tâm Linh"
+  ],
+  "TFT_Augment_StoryOfSeven": [
+    "Bảy Viên Ngọc Rồng"
+  ],
+  "TFT_Augment_SubscriptionService": [
+    "Dịch Vụ Gói Đăng Ký"
+  ],
+  "TFT_Augment_Survivor": [
+    "Kẻ Sống Sót"
+  ],
+  "TFT_Augment_TableScraps": [
+    "Thu Gom Đồ Thừa"
+  ],
+  "TFT_Augment_TeslaCoil": [
+    "Lõi Tesla"
+  ],
+  "TFT_Augment_TheDarkinBlade": [
+    "Huyết Tế"
+  ],
+  "TFT_Augment_TheVidalion": [
+    "Ma Thuật Đan Kết"
+  ],
+  "TFT_Augment_ThornPlatedArmor": [
+    "Giáp Gai Thép"
+  ],
+  "TFT_Augment_TitanicTitan": [
+    "Khổng Lồ Ngoại Cỡ"
+  ],
+  "TFT_Augment_TombRaider1": [
+    "Kẻ Trộm Mộ I"
+  ],
+  "TFT_Augment_TombRaider2": [
+    "Kẻ Trộm Mộ II"
+  ],
+  "TFT_Augment_TragicalBlade": [
+    "Kiếm Tử Thần"
+  ],
+  "TFT_Augment_TreasureHunt": [
+    "Săn Kho Báu"
+  ],
+  "TFT_Augment_Trifecta1": [
+    "Bộ Ba Hoàn Hảo I"
+  ],
+  "TFT_Augment_Trifecta2": [
+    "Bộ Ba Hoàn Hảo II"
+  ],
+  "TFT_Augment_TwoMuchValue": [
+    "2 Vàng Là Nhất"
+  ],
+  "TFT_Augment_TwoTanky": [
+    "Cặp Đôi Siêu Cứng"
+  ],
+  "TFT_Augment_TwoTrick": [
+    "Số 2 May Mắn"
+  ],
+  "TFT_Augment_Underdogs": [
+    "Giành Lại Thế Trận"
+  ],
+  "TFT_Augment_Unforgotten": [
+    "Chiến Tướng Khải Hoàn"
+  ],
+  "TFT_Augment_UnlimitedPower": [
+    "Quyền Năng Vô Hạn"
+  ],
+  "TFT_Augment_UrfsGambit": [
+    "Ván Cược URF"
+  ],
+  "TFT_Augment_WaterLotus1": [
+    "Liên Hoa Thủy I"
+  ],
+  "TFT_Augment_WaterLotus2": [
+    "Liên Hoa Thủy II"
+  ],
+  "TFT_Augment_Waverider": [
+    "Trên Đà Phát Triển"
+  ],
+  "TFT_Augment_WinOut": [
+    "Toàn Thắng"
+  ],
+  "DA_VIPAccessPlus": [
+    "Hộp Mù",
+    "Blind Box+",
+    "VIPAccess Plus"
+  ],
+  "DA_VIPAccessPlusPlus": [
+    "Hộp Mù",
+    "Blind Box++",
+    "VIPAccess Plus Plus"
+  ],
+  "DA_VIPAccessIIPlus": [
+    "Hộp Mù II",
+    "Blind Box II+",
+    "VIPAccess IIPlus"
+  ],
+  "DA_19_ArcanistCirclet": [
+    "Vòng Tròn Pháp Sư",
+    "Vòng Tròn Arcanist",
+    "Arcanist Circlet"
+  ],
+  "DA_19_ChoreographerCirclet": [
+    "Vòng Tròn Biên Đạo",
+    "Vòng Tròn Choreographer",
+    "Choreographer Circlet"
+  ],
+  "DA_19_VirtuososCirclet": [
+    "Vòng Tròn Cổ Điển",
+    "Vòng Tròn Classical",
+    "Classical Circlet"
+  ],
+  "DA_19_MosherCirclet": [
+    "Vòng Tròn Đồ Tể",
+    "Vòng Tròn Slayer",
+    "Slayer Circlet"
+  ],
+  "DA_19_RenegadeCirclet": [
+    "Vòng Tròn Ngoại Đạo",
+    "Vòng Tròn Renegade",
+    "Renegade Circlet"
+  ],
+  "DA_19_SwiftstrikerCirclet": [
+    "Vòng Tròn Tốc Kích",
+    "Vòng Tròn Swiftstriker",
+    "Swiftstriker Circlet"
+  ],
+  "DA_19_OceanSongCirclet": [
+    "Vòng Tròn Beach Pop",
+    "Beach Pop Circlet",
+    "Ocean Song Circlet"
+  ]
+}

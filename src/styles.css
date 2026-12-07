@@ -1,0 +1,519 @@
+/* BrickComp — Season-Tokenized Theme System */
+:root {
+  --season-bg-canvas: #0d0b14;
+  --season-bg-canvas-glow: none;
+  --season-bg-header: #120f1d;
+  --season-bg-nav: #0f0c19;
+  --season-bg-surface: #13101f;
+  --season-bg-card: #161324;
+  --season-bg-card-hover: #1d1830;
+  --season-bg-card-expanded: #19152b;
+  --season-bg-panel-inner: #100d1b;
+  --season-bg-elevated: #221d3a;
+  --season-bg-board: radial-gradient(circle at 50% 0%, #241d3f, #100d1b);
+
+  --season-prism-pink: #ff2a85;
+  --season-prism-gold: #ffd60a;
+  --season-prism-cyan: #00f5d4;
+  --season-prism-gradient: linear-gradient(135deg, #ff2a85 0%, #ffd60a 52%, #00f5d4 100%);
+
+  --season-rail-s: linear-gradient(180deg, #ff2a85 0%, #ffd60a 50%, #00f5d4 100%);
+  --season-rail-a: linear-gradient(180deg, #ff2a85 0%, #c084fc 100%);
+  --season-rail-b: linear-gradient(180deg, #00f5d4 0%, #38bdf8 100%);
+  --season-rail-c: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+  --season-rail-d: linear-gradient(180deg, #524a6b 0%, #3b3452 100%);
+  --season-glow-s: 0 0 14px rgba(255, 42, 133, 0.45), 0 0 22px rgba(0, 245, 212, 0.2);
+
+  --season-border-subtle: rgba(176, 152, 255, 0.14);
+  --season-border-card: rgba(176, 152, 255, 0.14);
+  --season-border-strong: rgba(255, 214, 10, 0.48);
+  --season-border-active: rgba(0, 245, 212, 0.5);
+  --season-stub-divider: rgba(255, 214, 10, 0.34);
+  --season-stub-notch: #0d0b14;
+
+  --season-text-primary: #f8f5ff;
+  --season-text-secondary: #cfc7e8;
+  --season-text-muted: #8e84ad;
+  --season-stat-good: #00f5d4;
+  --season-stat-win: #ffd60a;
+  --season-stat-top4: #c084fc;
+
+  --season-tier-s-bg: linear-gradient(135deg, rgba(255, 42, 133, 0.28), rgba(255, 214, 10, 0.22));
+  --season-tier-s-fg: #ffd60a;
+  --season-tier-s-border: rgba(255, 42, 133, 0.72);
+  --season-tier-a-bg: rgba(255, 42, 133, 0.16);
+  --season-tier-a-fg: #ff7ab8;
+  --season-tier-a-border: rgba(255, 42, 133, 0.52);
+  --season-tier-b-bg: rgba(0, 245, 212, 0.14);
+  --season-tier-b-fg: #00f5d4;
+  --season-tier-b-border: rgba(0, 245, 212, 0.48);
+  --season-tier-c-bg: rgba(148, 163, 184, 0.14);
+  --season-tier-c-fg: #cbd5e1;
+  --season-tier-c-border: rgba(148, 163, 184, 0.35);
+  --season-tier-d-bg: rgba(82, 74, 107, 0.24);
+  --season-tier-d-fg: #8e84ad;
+  --season-tier-d-border: rgba(142, 132, 173, 0.3);
+
+  /* Legacy aliases kept for secondary views */
+  --bg-canvas: var(--season-bg-canvas);
+  --bg-surface: var(--season-bg-surface);
+  --bg-card: var(--season-bg-card);
+  --bg-elevated: var(--season-bg-elevated);
+  --border-subtle: var(--season-border-subtle);
+  --border-strong: var(--season-border-strong);
+  --gold: #ffd60a;
+  --gold-bright: #f8f5ff;
+  --teal: #00f5d4;
+  --text-main: var(--season-text-primary);
+  --text-muted: var(--season-text-muted);
+}
+
+/* ============================================================================
+   SET 19: NHAC HOI MUON MAU (PRISMATIC TOUR)
+   To add future seasons (e.g. [data-season="set-20"]), override --season-* vars.
+   ============================================================================ */
+[data-season='set-19'] {
+  --season-bg-canvas: #0d0b14;
+  --season-bg-canvas-glow:
+    radial-gradient(ellipse 75% 34% at 18% 0%, rgba(255, 42, 133, 0.09), transparent 60%),
+    radial-gradient(ellipse 65% 30% at 84% 0%, rgba(0, 245, 212, 0.07), transparent 55%),
+    radial-gradient(ellipse 50% 24% at 50% 100%, rgba(255, 214, 10, 0.04), transparent 65%);
+  --season-bg-header: #120f1d;
+  --season-bg-nav: #0f0c19;
+  --season-bg-surface: #13101f;
+  --season-bg-card: #161324;
+  --season-bg-card-hover: #1d1830;
+  --season-bg-card-expanded: #19152b;
+  --season-bg-panel-inner: #100d1b;
+  --season-bg-elevated: #221d3a;
+  --season-bg-board: radial-gradient(circle at 50% 0%, #241d3f, #100d1b);
+
+  --season-prism-pink: #ff2a85;
+  --season-prism-gold: #ffd60a;
+  --season-prism-cyan: #00f5d4;
+  --season-prism-gradient: linear-gradient(135deg, #ff2a85 0%, #ffd60a 52%, #00f5d4 100%);
+
+  --season-rail-s: linear-gradient(180deg, #ff2a85 0%, #ffd60a 50%, #00f5d4 100%);
+  --season-rail-a: linear-gradient(180deg, #ff2a85 0%, #c084fc 100%);
+  --season-rail-b: linear-gradient(180deg, #00f5d4 0%, #38bdf8 100%);
+  --season-rail-c: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+  --season-rail-d: linear-gradient(180deg, #524a6b 0%, #3b3452 100%);
+  --season-glow-s: 0 0 14px rgba(255, 42, 133, 0.48), 0 0 24px rgba(0, 245, 212, 0.22);
+
+  --season-border-subtle: rgba(176, 152, 255, 0.14);
+  --season-border-card: rgba(176, 152, 255, 0.14);
+  --season-border-strong: rgba(255, 214, 10, 0.48);
+  --season-border-active: rgba(0, 245, 212, 0.5);
+  --season-stub-divider: rgba(255, 214, 10, 0.34);
+  --season-stub-notch: #0d0b14;
+
+  --season-text-primary: #f8f5ff;
+  --season-text-secondary: #cfc7e8;
+  --season-text-muted: #8e84ad;
+  --season-stat-good: #00f5d4;
+  --season-stat-win: #ffd60a;
+  --season-stat-top4: #c084fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--season-bg-canvas);
+  background-image: var(--season-bg-canvas-glow);
+  color: var(--season-text-primary);
+}
+
+html.overlay-html,
+html.overlay-html body,
+html.overlay-html #root,
+body.overlay-body,
+body.overlay-body #root {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--season-bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2447;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--season-prism-pink);
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.hex-cell {
+  clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+}
+
+.panel {
+  background: var(--season-bg-surface);
+  border: 1px solid var(--season-border-subtle);
+  border-radius: 12px;
+}
+
+/* ============================================================================
+   VIP Concert Backstage Pass — Accordion Row Components
+   ============================================================================ */
+.comp-pass-card {
+  position: relative;
+  border-radius: 10px;
+  background: var(--season-bg-card);
+  border: 1px solid var(--season-border-card);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+.comp-pass-card:hover {
+  background: var(--season-bg-card-hover);
+  border-color: rgba(255, 42, 133, 0.36);
+}
+
+.comp-pass-card.is-pinned {
+  border-color: var(--season-border-active);
+  box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.18);
+}
+
+.comp-pass-card.is-expanded {
+  background: var(--season-bg-card-expanded);
+  border-color: rgba(255, 214, 10, 0.52);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 42, 133, 0.12);
+}
+
+.comp-pass-rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--season-rail-c);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.comp-pass-rail[data-tier='S'] {
+  background: var(--season-rail-s);
+  box-shadow: var(--season-glow-s);
+}
+
+.comp-pass-rail[data-tier='A'] {
+  background: var(--season-rail-a);
+}
+
+.comp-pass-rail[data-tier='B'] {
+  background: var(--season-rail-b);
+}
+
+.comp-pass-rail[data-tier='C'] {
+  background: var(--season-rail-c);
+}
+
+.comp-pass-rail[data-tier='D'] {
+  background: var(--season-rail-d);
+}
+
+.comp-pass-header {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 9px 14px 9px 16px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+
+.comp-pass-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 230px;
+  max-width: 270px;
+  flex: 0 0 250px;
+  padding-right: 16px;
+  border-right: 1.5px dashed var(--season-stub-divider);
+}
+
+.comp-pass-stub::before,
+.comp-pass-stub::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--season-stub-notch);
+  border: 1px solid var(--season-border-card);
+  pointer-events: none;
+}
+
+.comp-pass-stub::before {
+  top: -15px;
+}
+
+.comp-pass-stub::after {
+  bottom: -15px;
+}
+
+.comp-pass-expanded {
+  border-top: 1px dashed var(--season-stub-divider);
+  background: var(--season-bg-panel-inner);
+  padding: 12px 16px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Holographic Foil Button — Copy Team Code */
+.btn-holo-copy {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(207, 199, 232, 0.24);
+  background: linear-gradient(135deg, #211c37, #171326);
+  color: var(--season-text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-holo-copy::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: -130%;
+  width: 90%;
+  height: 180%;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(255, 42, 133, 0.34) 38%,
+    rgba(255, 214, 10, 0.42) 50%,
+    rgba(0, 245, 212, 0.36) 64%,
+    transparent 85%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.btn-holo-copy:hover {
+  border-color: var(--season-prism-cyan);
+  background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(255, 214, 10, 0.14), rgba(0, 245, 212, 0.22));
+  box-shadow: 0 0 14px rgba(0, 245, 212, 0.28), 0 0 10px rgba(255, 42, 133, 0.24);
+  transform: translateY(-1px);
+}
+
+.btn-holo-copy:hover::before {
+  left: 145%;
+}
+
+.btn-holo-copy.copied {
+  border-color: var(--season-prism-cyan);
+  background: rgba(0, 245, 212, 0.16);
+  color: var(--season-prism-cyan);
+}
+
+/* VIP Pin Button */
+.btn-pass-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 214, 10, 0.48);
+  background: linear-gradient(135deg, rgba(255, 214, 10, 0.18), rgba(255, 42, 133, 0.14));
+  color: var(--season-prism-gold);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-pass-pin:hover {
+  filter: brightness(1.14);
+  box-shadow: 0 0 10px rgba(255, 214, 10, 0.22);
+}
+
+.btn-pass-pin.active {
+  background: var(--season-prism-gradient);
+  color: #0d0b14;
+  border-color: transparent;
+  font-weight: 800;
+}
+
+/* Filter Pills & Inputs */
+.season-filter-pill {
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--season-border-card);
+  background: var(--season-bg-card);
+  color: var(--season-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.season-filter-pill:hover {
+  border-color: rgba(255, 42, 133, 0.45);
+  color: var(--season-text-primary);
+}
+
+.season-filter-pill.active {
+  border-color: var(--season-prism-pink);
+  background: linear-gradient(135deg, rgba(255, 42, 133, 0.22), rgba(0, 245, 212, 0.14));
+  color: var(--season-text-primary);
+  box-shadow: 0 0 10px rgba(255, 42, 133, 0.18);
+}
+
+.season-input,
+.season-select {
+  border-radius: 8px;
+  background: var(--season-bg-card);
+  border: 1px solid var(--season-border-card);
+  color: var(--season-text-primary);
+  font-size: 12px;
+  outline: none;
+}
+
+.season-input:focus,
+.season-select:focus {
+  border-color: var(--season-prism-cyan);
+}
+
+.season-subtab {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--season-border-card);
+  background: var(--season-bg-card);
+  color: var(--season-text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.season-subtab.active {
+  border-color: var(--season-prism-gold);
+  background: linear-gradient(135deg, rgba(255, 42, 133, 0.2), rgba(255, 214, 10, 0.16));
+  color: var(--season-text-primary);
+}
+
+.comp-card {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--season-bg-card);
+  border: 1px solid var(--season-border-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+}
+
+.comp-card:hover {
+  border-color: rgba(255, 42, 133, 0.42);
+  background: var(--season-bg-card-hover);
+}
+
+.comp-card.active {
+  border-color: var(--season-prism-gold);
+  background: var(--season-bg-card-expanded);
+  box-shadow: 0 0 0 1px rgba(255, 214, 10, 0.22), 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--season-prism-gold);
+  background: linear-gradient(135deg, rgba(255, 214, 10, 0.22), rgba(255, 42, 133, 0.16));
+  color: var(--season-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.15);
+}
+
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 245, 212, 0.48);
+  background: rgba(0, 245, 212, 0.14);
+  color: var(--season-prism-cyan);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--season-border-card);
+  background: var(--season-bg-card);
+  color: var(--season-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.skeleton-pulse {
+  background: linear-gradient(90deg, #161324 25%, #231d3b 50%, #161324 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 10px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

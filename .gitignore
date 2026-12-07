@@ -1,0 +1,12 @@
+node_modules/
+dist/
+cache/
+release/
+src-tauri/target/
+*.exe
+*.dll
+*.zip
+*.log
+smoke-*.png
+.DS_Store
+Thumbs.db
