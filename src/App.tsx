@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   LayoutGrid,
   Compass,
@@ -16,6 +16,7 @@ import {
 import { api } from './api';
 import { TRANSLATIONS, type Lang } from './i18n';
 import type { MetaSnapshot, UnifiedComp, UpdateCheckResult } from './types';
+import { getAutoUpdateEnabled, setAutoUpdateEnabled } from './utils/updaterPrefs';
 import { AltBuildProvider } from './components/AltBuildTooltip';
 import { OverlayApp } from './components/OverlayApp';
 import { AugmentOverlayApp } from './components/AugmentOverlayApp';
@@ -64,6 +65,12 @@ const MainDesktopApp: React.FC = () => {
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState('');
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [autoUpdate, setAutoUpdate] = useState<boolean>(() => getAutoUpdateEnabled());
+  const [autoUpdateCountdown, setAutoUpdateCountdown] = useState<number | null>(null);
+  const [autoUpdating, setAutoUpdating] = useState(false);
+  const [autoUpdateError, setAutoUpdateError] = useState('');
+  const dismissedVersionRef = useRef<string>('');
+  const autoUpdatingRef = useRef(false);
 
   const t = TRANSLATIONS[lang];
 
@@ -89,15 +96,83 @@ const MainDesktopApp: React.FC = () => {
 
     const unsubMeta = api.onMetaUpdated((snap) => setMeta(snap));
     const unsubPin = api.onPinnedUpdated((comp) => setPinnedComp(comp));
-    const updateTimer = setTimeout(() => {
-      api.checkForUpdates().then((u) => setUpdateInfo(u)).catch(() => {});
-    }, 4000);
     return () => {
-      clearTimeout(updateTimer);
       unsubMeta();
       unsubPin();
     };
   }, []);
+
+  const handleChangeAutoUpdate = (enabled: boolean) => {
+    setAutoUpdate(enabled);
+    setAutoUpdateEnabled(enabled);
+    if (!enabled) {
+      setAutoUpdateCountdown(null);
+      setAutoUpdateError('');
+    }
+  };
+
+  const runInstallUpdate = async (installerUrl: string) => {
+    if (!installerUrl || autoUpdatingRef.current) return;
+    autoUpdatingRef.current = true;
+    setAutoUpdating(true);
+    setAutoUpdateCountdown(null);
+    setAutoUpdateError('');
+    try {
+      await api.installUpdate(installerUrl);
+    } catch (err) {
+      autoUpdatingRef.current = false;
+      setAutoUpdating(false);
+      setAutoUpdateError(err instanceof Error ? err.message : 'Tải cập nhật thất bại');
+    }
+  };
+
+  useEffect(() => {
+    if (!autoUpdate) {
+      setAutoUpdateCountdown(null);
+      return;
+    }
+    let cancelled = false;
+    const checkNow = () => {
+      api
+        .checkForUpdates()
+        .then((u) => {
+          if (cancelled) return;
+          setUpdateInfo(u);
+          if (
+            u.hasUpdate &&
+            u.installerUrl &&
+            dismissedVersionRef.current !== u.latestVersion &&
+            !autoUpdatingRef.current
+          ) {
+            setAutoUpdateCountdown((prev) => (prev === null ? 5 : prev));
+          }
+        })
+        .catch(() => {});
+    };
+    const initTimer = setTimeout(checkNow, 4000);
+    const interval = setInterval(checkNow, 60 * 60 * 1000);
+    return () => {
+      cancelled = true;
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
+  }, [autoUpdate]);
+
+  useEffect(() => {
+    if (!autoUpdate || autoUpdateCountdown === null || autoUpdating) return;
+    if (autoUpdateCountdown <= 0) {
+      if (updateInfo?.hasUpdate && updateInfo.installerUrl) {
+        void runInstallUpdate(updateInfo.installerUrl);
+      } else {
+        setAutoUpdateCountdown(null);
+      }
+      return;
+    }
+    const tmr = setTimeout(() => {
+      setAutoUpdateCountdown((prev) => (prev !== null ? prev - 1 : null));
+    }, 1000);
+    return () => clearTimeout(tmr);
+  }, [autoUpdate, autoUpdateCountdown, updateInfo, autoUpdating]);
 
   const handleSync = async () => {
     setSyncing(true);
@@ -330,6 +405,91 @@ const MainDesktopApp: React.FC = () => {
         </div>
       )}
 
+      {/* Auto-Update Banner */}
+      {(autoUpdateCountdown !== null || autoUpdating || Boolean(autoUpdateError)) && (
+        <div
+          style={{
+            margin: '10px 14px 0',
+            padding: '9px 14px',
+            borderRadius: 9,
+            background: 'linear-gradient(135deg, rgba(255, 42, 133, 0.16), rgba(0, 245, 212, 0.12))',
+            border: '1px solid rgba(255, 42, 133, 0.45)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, color: '#fdf2f8' }}>
+            <Download size={15} color="#ffd60a" />
+            {autoUpdating ? (
+              <span>
+                {lang === 'vi'
+                  ? `Đang tải và tự động cài đè BrickComp v${updateInfo?.latestVersion || ''}... Ứng dụng sẽ tự khởi động lại.`
+                  : `Downloading & auto-installing BrickComp v${updateInfo?.latestVersion || ''}... App will restart automatically.`}
+              </span>
+            ) : autoUpdateError ? (
+              <span style={{ color: '#fca5a5' }}>
+                {lang === 'vi' ? `Cập nhật tự động lỗi: ${autoUpdateError}` : `Auto-update failed: ${autoUpdateError}`}
+              </span>
+            ) : (
+              <span>
+                {lang === 'vi'
+                  ? `Đã có phiên bản mới v${updateInfo?.latestVersion || ''} — Tự động cập nhật & cài đè sau ${autoUpdateCountdown}s...`
+                  : `New version v${updateInfo?.latestVersion || ''} available — Auto-updating in ${autoUpdateCountdown}s...`}
+              </span>
+            )}
+          </div>
+          {!autoUpdating && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              {updateInfo?.installerUrl && (
+                <button
+                  onClick={() => updateInfo.installerUrl && void runInstallUpdate(updateInfo.installerUrl)}
+                  style={{
+                    padding: '5px 11px',
+                    borderRadius: 6,
+                    border: 'none',
+                    background: 'linear-gradient(135deg, #ff2a85, #ffd60a)',
+                    color: '#0d0b14',
+                    fontSize: 11.5,
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {autoUpdateError
+                    ? lang === 'vi'
+                      ? 'Thử lại'
+                      : 'Retry'
+                    : lang === 'vi'
+                      ? 'Cập nhật ngay'
+                      : 'Update Now'}
+                </button>
+              )}
+              <button
+                onClick={() => {
+                  if (updateInfo?.latestVersion) dismissedVersionRef.current = updateInfo.latestVersion;
+                  setAutoUpdateCountdown(null);
+                  setAutoUpdateError('');
+                }}
+                style={{
+                  padding: '5px 10px',
+                  borderRadius: 6,
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  background: 'rgba(13, 11, 20, 0.65)',
+                  color: '#cbd5e1',
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                {lang === 'vi' ? 'Để sau' : 'Later'}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Main Content */}
       <AltBuildProvider unitTopBuilds={meta?.unitTopBuilds} champions={meta?.champions} traits={meta?.traits} requireAlt={false}>
         <main style={{ flex: 1, minHeight: 0, padding: 14 }}>
@@ -376,6 +536,12 @@ const MainDesktopApp: React.FC = () => {
               onSync={handleSync}
               lang={lang}
               onChangeLang={setLang}
+              autoUpdate={autoUpdate}
+              onChangeAutoUpdate={handleChangeAutoUpdate}
+              updateInfo={updateInfo}
+              onUpdateInfo={setUpdateInfo}
+              installingUpdate={autoUpdating}
+              onInstallUpdate={runInstallUpdate}
             />
           )}
         </main>

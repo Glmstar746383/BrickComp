@@ -708,9 +708,28 @@ async fn updater_install(
     let installer_path = std::env::temp_dir().join("BrickComp-Update-Setup.exe");
     fs::write(&installer_path, &bytes).map_err(|e| format!("Không thể lưu file cài đặt: {}", e))?;
 
-    std::process::Command::new(&installer_path)
-        .arg("/S")
-        .spawn()
+    let mut cmd = std::process::Command::new(&installer_path);
+    cmd.arg("/S");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        if let Ok(exe_path) = std::env::current_exe() {
+            let is_installed_exe = exe_path
+                .file_name()
+                .and_then(|n| n.to_str())
+                .map(|n| n.eq_ignore_ascii_case("BrickComp.exe"))
+                .unwrap_or(false);
+            if is_installed_exe {
+                if let Some(dir) = exe_path.parent().and_then(|p| p.to_str()) {
+                    let clean_dir = dir.strip_prefix(r"\\?\").unwrap_or(dir);
+                    if !clean_dir.is_empty() {
+                        cmd.raw_arg(format!("/D={}", clean_dir));
+                    }
+                }
+            }
+        }
+    }
+    cmd.spawn()
         .map_err(|e| format!("Không thể chạy trình cập nhật: {}", e))?;
 
     let app_exit = app.clone();

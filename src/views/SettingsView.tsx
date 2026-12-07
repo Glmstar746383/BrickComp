@@ -10,23 +10,48 @@ interface SettingsViewProps {
   onSync: () => void;
   lang: Lang;
   onChangeLang: (l: Lang) => void;
+  autoUpdate?: boolean;
+  onChangeAutoUpdate?: (enabled: boolean) => void;
+  updateInfo?: UpdateCheckResult | null;
+  onUpdateInfo?: (info: UpdateCheckResult | null) => void;
+  installingUpdate?: boolean;
+  onInstallUpdate?: (installerUrl: string) => Promise<void> | void;
 }
 
-export const SettingsView: React.FC<SettingsViewProps> = ({ meta, syncing, onSync, lang, onChangeLang }) => {
+export const SettingsView: React.FC<SettingsViewProps> = ({
+  meta,
+  syncing,
+  onSync,
+  lang,
+  onChangeLang,
+  autoUpdate = true,
+  onChangeAutoUpdate,
+  updateInfo: externalUpdateInfo,
+  onUpdateInfo,
+  installingUpdate: externalInstallingUpdate,
+  onInstallUpdate,
+}) => {
   const t = TRANSLATIONS[lang].settings;
   const [audit, setAudit] = useState<ComplianceAudit | null>(null);
   const [intervalMin, setIntervalMin] = useState(meta?.autoSyncMinutes || 30);
-  const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
+  const [localUpdateInfo, setLocalUpdateInfo] = useState<UpdateCheckResult | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [installingUpdate, setInstallingUpdate] = useState(false);
+  const [localInstallingUpdate, setLocalInstallingUpdate] = useState(false);
   const [updateError, setUpdateError] = useState('');
+
+  const updateInfo = externalUpdateInfo !== undefined ? externalUpdateInfo : localUpdateInfo;
+  const setUpdateState = (info: UpdateCheckResult | null) => {
+    setLocalUpdateInfo(info);
+    onUpdateInfo?.(info);
+  };
+  const installingUpdate = externalInstallingUpdate ?? localInstallingUpdate;
 
   const handleCheckUpdate = async () => {
     setCheckingUpdate(true);
     setUpdateError('');
     try {
       const res = await api.checkForUpdates();
-      setUpdateInfo(res);
+      setUpdateState(res);
       if (res.error) setUpdateError(res.error);
     } catch (err) {
       setUpdateError(err instanceof Error ? err.message : 'Kiểm tra thất bại');
@@ -37,19 +62,25 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ meta, syncing, onSyn
 
   const handleInstallUpdate = async () => {
     if (!updateInfo?.installerUrl) return;
-    setInstallingUpdate(true);
+    if (onInstallUpdate) {
+      await onInstallUpdate(updateInfo.installerUrl);
+      return;
+    }
+    setLocalInstallingUpdate(true);
     setUpdateError('');
     try {
       await api.installUpdate(updateInfo.installerUrl);
     } catch (err) {
       setUpdateError(err instanceof Error ? err.message : 'Tải cập nhật thất bại');
-      setInstallingUpdate(false);
+      setLocalInstallingUpdate(false);
     }
   };
 
   useEffect(() => {
     api.getCompliance().then(setAudit).catch(() => {});
-    api.checkForUpdates().then(setUpdateInfo).catch(() => {});
+    if (autoUpdate && !updateInfo) {
+      api.checkForUpdates().then(setUpdateState).catch(() => {});
+    }
   }, []);
 
   return (
@@ -251,6 +282,76 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ meta, syncing, onSyn
               </button>
             )}
           </div>
+        </div>
+        <div
+          style={{
+            marginTop: 10,
+            padding: '10px 12px',
+            borderRadius: 8,
+            background: '#18202e',
+            border: '1px solid rgba(255, 255, 255, 0.08)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+          }}
+        >
+          <div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, color: '#f0e6d2' }}>
+              {lang === 'vi' ? 'Tự động cập nhật khi có phiên bản mới' : 'Auto-update when a new version is available'}
+            </div>
+            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
+              {lang === 'vi'
+                ? 'Mặc định: Bật — Tự tải và cài đè bản mới (giữ nguyên dữ liệu). Tắt nếu muốn cập nhật thủ công.'
+                : 'Default: On — Automatically downloads & installs updates in place. Turn off to update manually.'}
+            </div>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={autoUpdate}
+            onClick={() => onChangeAutoUpdate?.(!autoUpdate)}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '5px 10px 5px 6px',
+              borderRadius: 999,
+              border: autoUpdate ? '1px solid rgba(0, 245, 212, 0.55)' : '1px solid rgba(148, 163, 184, 0.35)',
+              background: autoUpdate ? 'rgba(0, 245, 212, 0.16)' : '#0f172a',
+              color: autoUpdate ? '#00f5d4' : '#94a3b8',
+              cursor: 'pointer',
+              fontSize: 11.5,
+              fontWeight: 700,
+              flexShrink: 0,
+            }}
+          >
+            <span
+              style={{
+                width: 30,
+                height: 16,
+                borderRadius: 999,
+                background: autoUpdate ? '#00f5d4' : '#475569',
+                position: 'relative',
+                display: 'inline-block',
+                transition: 'background 0.15s ease',
+              }}
+            >
+              <span
+                style={{
+                  position: 'absolute',
+                  top: 2,
+                  left: autoUpdate ? 16 : 2,
+                  width: 12,
+                  height: 12,
+                  borderRadius: '50%',
+                  background: '#0d0b14',
+                  transition: 'left 0.15s ease',
+                }}
+              />
+            </span>
+            {autoUpdate ? (lang === 'vi' ? 'Đang Bật' : 'On') : (lang === 'vi' ? 'Đã Tắt' : 'Off')}
+          </button>
         </div>
         {updateInfo && !updateInfo.hasUpdate && !updateError && (
           <div style={{ marginTop: 8, fontSize: 11.5, color: '#4ade80' }}>

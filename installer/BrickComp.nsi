@@ -2,7 +2,7 @@ Unicode true
 SetCompressor /SOLID lzma
 
 !ifndef APP_VERSION
-  !define APP_VERSION "1.0.0"
+  !define APP_VERSION "1.0.1"
 !endif
 !ifndef SOURCE_DIR
   !define SOURCE_DIR "d:\build ap\BrickComp"
@@ -50,12 +50,12 @@ ShowUnInstDetails show
 Section "BrickComp" SecMain
   SetShellVarContext current
 
-  ; Close running instance before overwriting files in-place
+  ; Close running instance (and WebView2 children) before overwriting files in-place
   DetailPrint "Đang đóng ${APP_NAME} nếu đang chạy..."
-  nsExec::ExecToStack '"$SYSDIR\taskkill.exe" /F /IM ${APP_EXE}'
+  nsExec::ExecToStack '"$SYSDIR\taskkill.exe" /F /IM ${APP_EXE} /T'
   Pop $0
   Pop $1
-  Sleep 600
+  Sleep 900
 
   SetOutPath "$INSTDIR"
   SetOverwrite on
