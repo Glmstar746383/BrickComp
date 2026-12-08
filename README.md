@@ -24,13 +24,18 @@ Trợ lý Đấu Trường Chân Lý (Teamfight Tactics) tuân thủ chính sác
 - **Official read-only API**: Chỉ đọc `https://127.0.0.1:2999/liveclientdata/allgamedata`.
 
 ## Disclaimer & Takedown Notice
-BrickComp is strictly a non-profit, personal hobby project created for educational and community entertainment purposes only. It is not affiliated with, endorsed, sponsored, or specifically approved by Riot Games, Inc.
+
+BrickComp is strictly a non-profit, personal hobby project created for educational and community entertainment purposes only. BrickComp was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.
 
 Teamfight Tactics, champion names, item icons, and all related game assets are trademarks or registered trademarks of Riot Games, Inc. No copyright infringement is intended, and zero commercial revenue is generated from this project.
 
-Removal / Takedown Request:
+### Third-Party Data Attribution
 
-If you are a rights holder or any third party who believes that content, assets, or data used in this repository infringes upon your rights or affects you in any way, please contact me directly via email at phongdihoc0037@gmail.com or open an issue on this repository. The relevant content or the entire repository will be promptly removed upon request.
+Meta compositions, statistics, and game reference data displayed in this application are aggregated for personal study and reference from publicly accessible community platforms, including **CommunityDragon**, **MetaTFT**, **CoachingTFT**, **OP.GG**, **TFTactics**, and **LoLChess**. All third-party data, guides, and trademarks remain the property of their respective owners. BrickComp is not affiliated with, endorsed by, or partnered with any of these platforms.
+
+### Removal / Takedown Request
+
+If you are a rights holder, platform owner, or any third party who believes that any content, assets, or data sources used in this repository infringe upon your rights or affect your service in any way, please contact me directly via email at **phongdihoc0037@gmail.com** or open an issue on this repository. The specific data source, relevant content, or the entire repository will be promptly removed upon request.
 ## Phím Tắt Toàn Cục
 - `Alt + D` — Ẩn / Hiện cửa sổ chính
 - `Alt + P` — Ẩn / Hiện Overlay
