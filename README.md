@@ -23,6 +23,14 @@ Trợ lý Đấu Trường Chân Lý (Teamfight Tactics) tuân thủ chính sác
 - **Overlay compliance**: Ẩn winrate/AVP thô của Lõi Công Nghệ trong overlay.
 - **Official read-only API**: Chỉ đọc `https://127.0.0.1:2999/liveclientdata/allgamedata`.
 
+## Disclaimer & Takedown Notice
+BrickComp is strictly a non-profit, personal hobby project created for educational and community entertainment purposes only. It is not affiliated with, endorsed, sponsored, or specifically approved by Riot Games, Inc.
+
+Teamfight Tactics, champion names, item icons, and all related game assets are trademarks or registered trademarks of Riot Games, Inc. No copyright infringement is intended, and zero commercial revenue is generated from this project.
+
+Removal / Takedown Request:
+
+If you are a rights holder or any third party who believes that content, assets, or data used in this repository infringes upon your rights or affects you in any way, please contact me directly via email at phongdihoc0037@gmail.com or open an issue on this repository. The relevant content or the entire repository will be promptly removed upon request.
 ## Phím Tắt Toàn Cục
 - `Alt + D` — Ẩn / Hiện cửa sổ chính
 - `Alt + P` — Ẩn / Hiện Overlay
